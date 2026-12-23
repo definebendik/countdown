@@ -18,12 +18,17 @@ På mobil og nettbrett: åpne siden og velg **Legg til på Hjem-skjerm**. Da åp
 ## Personvern
 
 - Nedtellingene lagres bare i nettleseren på enheten og deles ikke mellom enheter.
-- Posisjonen brukes bare på enheten og sendes ikke noe sted.
-- Når du søker etter et sted, sendes søketeksten til [Nominatim](https://nominatim.org) hos OpenStreetMap. Data © [OpenStreetMap-bidragsyterne](https://www.openstreetmap.org/copyright).
+- Posisjonen brukes på enheten og sendes ikke noe sted, med mindre du slår på «Nøyaktigere tid langs veien». Da sendes den til [rutetjenesten](https://routing.openstreetmap.de/about.html) hos OpenStreetMap når du regner ut reisetiden, og omtrent hvert 5. minutt underveis.
+- Forslagene mens du skriver, kommer fra `places.txt` på enheten. Når du trykker Søk, sendes søketeksten til [Nominatim](https://nominatim.org) hos OpenStreetMap, som også finner småsteder og adresser.
 
 ## Slik regnes tiden med GPS
 
-Avstanden er luftlinje til målet, ikke veien. Appen starter med reisetiden du skrev inn, og vektlegger etter hvert farten dere faktisk har holdt. Tiden er derfor et anslag. GPS virker bare mens appen er åpen, så skjermen holdes våken der nettleseren støtter det.
+Appen starter med reisetiden i skjemaet og vektlegger etter hvert farten dere faktisk har holdt. Hvor langt dere har kommet, regnes ut fra luftlinje eller, hvis du slår det på, fra kjøretiden langs veien. Ingen av delene kjenner trafikken. GPS virker bare mens appen er åpen, så skjermen holdes våken der nettleseren støtter det.
+
+## Data
+
+- Kart, søk og ruter: © [OpenStreetMap-bidragsyterne](https://www.openstreetmap.org/copyright).
+- `places.txt`: steder i Europa med over 1000 innbyggere fra [GeoNames](https://www.geonames.org) ([CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)), forkortet og med noen lokale navn lagt til.
 
 ## Utvikling
 

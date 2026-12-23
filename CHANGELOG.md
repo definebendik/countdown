@@ -1,5 +1,12 @@
 # Endringer
 
+## v0.3
+
+- Stedssøk med forslag mens du skriver. Rundt 63 000 europeiske steder ligger i appen og virker uten nett.
+- Reisetiden fylles ut fra posisjonen og regnes ut på nytt underveis. En grønn prikk viser at GPS-en er i gang.
+- Valgfritt: nøyaktigere tid langs veien.
+- Tydeligere melding når søket ikke svarer.
+
 ## v0.2
 
 - Startskjerm med to valg: «På tur» og «Vente på tur».

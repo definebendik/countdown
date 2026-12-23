@@ -1,6 +1,6 @@
 // Lar appen virke uten nett. Nettet brukes først, så nye versjoner kommer av seg selv.
-const CACHE = 'hvor-lenge-til-v0.2';
-const FILES = ['./', 'manifest.webmanifest', 'lang.js', 'assets/baloo-2.woff2', 'assets/baloo-2-ext.woff2', 'assets/icon-180.png', 'assets/icon-192.png', 'assets/icon-512.png'];
+const CACHE = 'hvor-lenge-til-v0.3';
+const FILES = ['./', 'manifest.webmanifest', 'lang.js', 'places.txt', 'assets/baloo-2.woff2', 'assets/baloo-2-ext.woff2', 'assets/icon-180.png', 'assets/icon-192.png', 'assets/icon-512.png'];
 
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES)).then(() => self.skipWaiting()));
@@ -16,6 +16,11 @@ self.addEventListener('fetch', e => {
   if (e.request.method !== 'GET' || new URL(e.request.url).origin !== location.origin) return;
   e.respondWith((async () => {
     const cache = await caches.open(CACHE);
+    // Stedslisten er stor og endres sjelden
+    if (e.request.url.endsWith('/places.txt')) {
+      const saved = await cache.match(e.request);
+      if (saved) return saved;
+    }
     const stop = new AbortController(), timer = setTimeout(() => stop.abort(), 4000);
     try {
       const res = await fetch(e.request.url, { signal: stop.signal });

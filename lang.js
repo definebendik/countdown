@@ -92,7 +92,11 @@ const LANG = {
     "ex3": "Hytteturen",
     "onTrip": "På tur",
     "waiting": "Vente på tur",
-    "home": "Til start"
+    "home": "Til start",
+    "netErr": "Søket svarer ikke nå. Prøv et større sted i nærheten.",
+    "live": "Med GPS regnes tiden ut på nytt hele veien.",
+    "exact": "Nøyaktigere tid langs veien",
+    "exactNote": "Søket og posisjonen deres sendes til OpenStreetMap. Posisjonen sendes omtrent hvert 5. minutt underveis."
   },
   "en": {
     "self": "English",
@@ -185,7 +189,11 @@ const LANG = {
     "ex3": "The cabin trip",
     "onTrip": "On a trip",
     "waiting": "Waiting for a trip",
-    "home": "Home"
+    "home": "Home",
+    "netErr": "The search isn't responding. Try a larger place nearby.",
+    "live": "With GPS, the time is updated all the way.",
+    "exact": "More accurate time along the road",
+    "exactNote": "Your search and location are sent to OpenStreetMap. The location is sent about every 5 minutes on the way."
   },
   "sv": {
     "self": "Svenska",
@@ -278,7 +286,11 @@ const LANG = {
     "ex3": "Stugresan",
     "onTrip": "På resa",
     "waiting": "Vänta på resan",
-    "home": "Till start"
+    "home": "Till start",
+    "netErr": "Sökningen svarar inte just nu. Prova en större ort i närheten.",
+    "live": "Med GPS räknas tiden om hela vägen.",
+    "exact": "Noggrannare tid längs vägen",
+    "exactNote": "Sökningen och er position skickas till OpenStreetMap. Positionen skickas ungefär var 5:e minut under resan."
   },
   "da": {
     "self": "Dansk",
@@ -371,7 +383,11 @@ const LANG = {
     "ex3": "Hytteturen",
     "onTrip": "På tur",
     "waiting": "Vente på turen",
-    "home": "Til start"
+    "home": "Til start",
+    "netErr": "Søgningen svarer ikke lige nu. Prøv et større sted i nærheden.",
+    "live": "Med GPS beregnes tiden igen hele vejen.",
+    "exact": "Mere præcis tid langs vejen",
+    "exactNote": "Søgningen og jeres position sendes til OpenStreetMap. Positionen sendes cirka hvert 5. minut undervejs."
   },
   "fi": {
     "self": "Suomi",
@@ -464,7 +480,11 @@ const LANG = {
     "ex3": "Mökkireissu",
     "onTrip": "Matkalla",
     "waiting": "Odotetaan matkaa",
-    "home": "Alkuun"
+    "home": "Alkuun",
+    "netErr": "Haku ei vastaa juuri nyt. Kokeile isompaa paikkaa lähistöllä.",
+    "live": "GPS päivittää aikaa koko matkan ajan.",
+    "exact": "Tarkempi aika tietä pitkin",
+    "exactNote": "Haku ja sijaintinne lähetetään OpenStreetMapiin. Sijainti lähetetään matkalla noin 5 minuutin välein."
   },
   "is": {
     "self": "Íslenska",
@@ -557,7 +577,11 @@ const LANG = {
     "ex3": "Bústaðarferðin",
     "onTrip": "Á ferðinni",
     "waiting": "Bíða eftir ferð",
-    "home": "Heim"
+    "home": "Heim",
+    "netErr": "Leitin svarar ekki núna. Prófaðu stærri stað í nágrenninu.",
+    "live": "Með GPS er tíminn uppfærður alla leiðina.",
+    "exact": "Nákvæmari tími eftir veginum",
+    "exactNote": "Leitin og staðsetning ykkar eru send til OpenStreetMap. Staðsetningin er send á um 5 mínútna fresti á leiðinni."
   },
   "de": {
     "self": "Deutsch",
@@ -650,7 +674,11 @@ const LANG = {
     "ex3": "Der Hüttenausflug",
     "onTrip": "Unterwegs",
     "waiting": "Warten auf die Reise",
-    "home": "Startseite"
+    "home": "Startseite",
+    "netErr": "Die Suche antwortet gerade nicht. Versuche einen größeren Ort in der Nähe.",
+    "live": "Mit GPS wird die Zeit unterwegs laufend neu berechnet.",
+    "exact": "Genauere Zeit entlang der Straße",
+    "exactNote": "Die Suche und euer Standort werden an OpenStreetMap gesendet, der Standort unterwegs etwa alle 5 Minuten."
   },
   "nl": {
     "self": "Nederlands",
@@ -743,7 +771,11 @@ const LANG = {
     "ex3": "Naar het huisje",
     "onTrip": "Onderweg",
     "waiting": "Wachten op de reis",
-    "home": "Start"
+    "home": "Start",
+    "netErr": "De zoekfunctie reageert nu niet. Probeer een grotere plaats in de buurt.",
+    "live": "Met gps wordt de tijd onderweg steeds bijgewerkt.",
+    "exact": "Nauwkeurigere tijd via de weg",
+    "exactNote": "De zoekopdracht en jullie locatie gaan naar OpenStreetMap. De locatie wordt onderweg ongeveer elke 5 minuten verstuurd."
   },
   "fr": {
     "self": "Français",
@@ -836,7 +868,11 @@ const LANG = {
     "ex3": "Le séjour au chalet",
     "onTrip": "En voyage",
     "waiting": "En attendant le voyage",
-    "home": "Accueil"
+    "home": "Accueil",
+    "netErr": "La recherche ne répond pas. Essayez une ville plus grande à proximité.",
+    "live": "Avec le GPS, la durée est recalculée tout au long du trajet.",
+    "exact": "Durée plus précise par la route",
+    "exactNote": "La recherche et votre position sont envoyées à OpenStreetMap. La position est envoyée environ toutes les 5 minutes en route."
   },
   "es": {
     "self": "Español",
@@ -929,7 +965,11 @@ const LANG = {
     "ex3": "El viaje a la cabaña",
     "onTrip": "De viaje",
     "waiting": "Esperando el viaje",
-    "home": "Inicio"
+    "home": "Inicio",
+    "netErr": "La búsqueda no responde ahora. Prueba con un lugar más grande cercano.",
+    "live": "Con el GPS, el tiempo se actualiza durante todo el viaje.",
+    "exact": "Tiempo más exacto por carretera",
+    "exactNote": "La búsqueda y vuestra ubicación se envían a OpenStreetMap. La ubicación se envía aproximadamente cada 5 minutos durante el viaje."
   },
   "pt": {
     "self": "Português",
@@ -1022,7 +1062,11 @@ const LANG = {
     "ex3": "A viagem à cabana",
     "onTrip": "Em viagem",
     "waiting": "À espera da viagem",
-    "home": "Início"
+    "home": "Início",
+    "netErr": "A pesquisa não responde agora. Tente um local maior nas proximidades.",
+    "live": "Com o GPS, o tempo é atualizado durante toda a viagem.",
+    "exact": "Tempo mais exato pela estrada",
+    "exactNote": "A pesquisa e a vossa localização são enviadas para o OpenStreetMap. A localização é enviada cerca de 5 em 5 minutos durante a viagem."
   },
   "it": {
     "self": "Italiano",
@@ -1115,7 +1159,11 @@ const LANG = {
     "ex3": "La gita in baita",
     "onTrip": "In viaggio",
     "waiting": "Aspettando il viaggio",
-    "home": "Inizio"
+    "home": "Inizio",
+    "netErr": "La ricerca non risponde. Prova con una località più grande vicina.",
+    "live": "Con il GPS il tempo si aggiorna per tutto il viaggio.",
+    "exact": "Tempo più preciso lungo la strada",
+    "exactNote": "La ricerca e la vostra posizione vengono inviate a OpenStreetMap. La posizione viene inviata circa ogni 5 minuti durante il viaggio."
   },
   "pl": {
     "self": "Polski",
@@ -1210,7 +1258,11 @@ const LANG = {
     "ex3": "Wyjazd do domku",
     "onTrip": "W podróży",
     "waiting": "Czekamy na podróż",
-    "home": "Start"
+    "home": "Start",
+    "netErr": "Wyszukiwanie teraz nie odpowiada. Spróbuj większej miejscowości w pobliżu.",
+    "live": "Z GPS czas jest przeliczany przez całą drogę.",
+    "exact": "Dokładniejszy czas po drogach",
+    "exactNote": "Wyszukiwanie i wasze położenie trafiają do OpenStreetMap. Położenie jest wysyłane w drodze mniej więcej co 5 minut."
   },
   "cs": {
     "self": "Čeština",
@@ -1304,7 +1356,11 @@ const LANG = {
     "ex3": "Výlet na chatu",
     "onTrip": "Na cestě",
     "waiting": "Čekáme na cestu",
-    "home": "Domů"
+    "home": "Domů",
+    "netErr": "Hledání teď neodpovídá. Zkuste větší místo poblízku.",
+    "live": "S GPS se čas přepočítává po celou cestu.",
+    "exact": "Přesnější čas po silnici",
+    "exactNote": "Hledání a vaše poloha se odesílají do OpenStreetMap. Poloha se cestou odesílá přibližně každých 5 minut."
   },
   "sk": {
     "self": "Slovenčina",
@@ -1398,7 +1454,11 @@ const LANG = {
     "ex3": "Výlet na chatu",
     "onTrip": "Na ceste",
     "waiting": "Čakáme na cestu",
-    "home": "Domov"
+    "home": "Domov",
+    "netErr": "Hľadanie teraz neodpovedá. Skúste väčšie miesto v okolí.",
+    "live": "S GPS sa čas prepočítava počas celej cesty.",
+    "exact": "Presnejší čas po ceste",
+    "exactNote": "Hľadanie a vaša poloha sa odosielajú do OpenStreetMap. Poloha sa počas cesty odosiela približne každých 5 minút."
   },
   "hu": {
     "self": "Magyar",
@@ -1491,7 +1551,11 @@ const LANG = {
     "ex3": "Kirándulás a faházba",
     "onTrip": "Úton",
     "waiting": "Várjuk az utazást",
-    "home": "Kezdőlap"
+    "home": "Kezdőlap",
+    "netErr": "A keresés most nem válaszol. Próbálj egy nagyobb helyet a közelben.",
+    "live": "GPS-szel az idő végig frissül az úton.",
+    "exact": "Pontosabb idő az úton haladva",
+    "exactNote": "A keresés és a helyzetetek az OpenStreetMaphez kerül. A helyzetet útközben nagyjából 5 percenként küldi el."
   },
   "ro": {
     "self": "Română",
@@ -1585,7 +1649,11 @@ const LANG = {
     "ex3": "Excursia la cabană",
     "onTrip": "La drum",
     "waiting": "Așteptăm călătoria",
-    "home": "Acasă"
+    "home": "Acasă",
+    "netErr": "Căutarea nu răspunde acum. Încearcă o localitate mai mare din apropiere.",
+    "live": "Cu GPS, timpul se recalculează pe tot drumul.",
+    "exact": "Timp mai exact pe șosea",
+    "exactNote": "Căutarea și locația voastră sunt trimise la OpenStreetMap. Locația este trimisă pe drum cam la fiecare 5 minute."
   },
   "bg": {
     "self": "Български",
@@ -1678,7 +1746,11 @@ const LANG = {
     "ex3": "Пътуване до хижата",
     "onTrip": "На път",
     "waiting": "Чакаме пътуването",
-    "home": "Начало"
+    "home": "Начало",
+    "netErr": "Търсенето не отговаря в момента. Опитайте с по-голямо място наблизо.",
+    "live": "С GPS времето се преизчислява през целия път.",
+    "exact": "По-точно време по пътя",
+    "exactNote": "Търсенето и местоположението ви се изпращат до OpenStreetMap. По пътя местоположението се изпраща на около 5 минути."
   },
   "hr": {
     "self": "Hrvatski",
@@ -1772,7 +1844,11 @@ const LANG = {
     "ex3": "Izlet u kolibu",
     "onTrip": "Na putu",
     "waiting": "Čekamo putovanje",
-    "home": "Početak"
+    "home": "Početak",
+    "netErr": "Pretraga trenutačno ne odgovara. Pokušajte s većim mjestom u blizini.",
+    "live": "Uz GPS se vrijeme ponovno računa cijelim putem.",
+    "exact": "Točnije vrijeme po cesti",
+    "exactNote": "Pretraga i vaša lokacija šalju se na OpenStreetMap. Lokacija se tijekom puta šalje otprilike svakih 5 minuta."
   },
   "sl": {
     "self": "Slovenščina",
@@ -1867,7 +1943,11 @@ const LANG = {
     "ex3": "Izlet v kočo",
     "onTrip": "Na poti",
     "waiting": "Čakamo na potovanje",
-    "home": "Domov"
+    "home": "Domov",
+    "netErr": "Iskanje se trenutno ne odziva. Poskusite z večjim krajem v bližini.",
+    "live": "Z GPS-om se čas preračunava vso pot.",
+    "exact": "Natančnejši čas po cesti",
+    "exactNote": "Iskanje in vaša lokacija se pošljeta v OpenStreetMap. Lokacija se med potjo pošlje približno vsakih 5 minut."
   },
   "el": {
     "self": "Ελληνικά",
@@ -1960,7 +2040,11 @@ const LANG = {
     "ex3": "Εκδρομή στην καλύβα",
     "onTrip": "Στον δρόμο",
     "waiting": "Περιμένουμε το ταξίδι",
-    "home": "Αρχική"
+    "home": "Αρχική",
+    "netErr": "Η αναζήτηση δεν ανταποκρίνεται τώρα. Δοκιμάστε ένα μεγαλύτερο μέρος εκεί κοντά.",
+    "live": "Με το GPS ο χρόνος υπολογίζεται ξανά σε όλη τη διαδρομή.",
+    "exact": "Πιο ακριβής χρόνος μέσω δρόμου",
+    "exactNote": "Η αναζήτηση και η τοποθεσία σας στέλνονται στο OpenStreetMap. Στη διαδρομή η τοποθεσία στέλνεται περίπου κάθε 5 λεπτά."
   },
   "et": {
     "self": "Eesti",
@@ -2053,7 +2137,11 @@ const LANG = {
     "ex3": "Reis suvilasse",
     "onTrip": "Reisil",
     "waiting": "Ootame reisi",
-    "home": "Avaleht"
+    "home": "Avaleht",
+    "netErr": "Otsing praegu ei vasta. Proovi mõnda suuremat kohta läheduses.",
+    "live": "GPS-iga arvutatakse aeg kogu tee vältel uuesti.",
+    "exact": "Täpsem aeg mööda teed",
+    "exactNote": "Otsing ja teie asukoht saadetakse OpenStreetMapi. Asukoht saadetakse teel umbes iga 5 minuti järel."
   },
   "lv": {
     "self": "Latviešu",
@@ -2146,7 +2234,11 @@ const LANG = {
     "ex3": "Brauciens uz namiņu",
     "onTrip": "Ceļā",
     "waiting": "Gaidām ceļojumu",
-    "home": "Sākums"
+    "home": "Sākums",
+    "netErr": "Meklēšana pašlaik neatbild. Izmēģiniet lielāku vietu tuvumā.",
+    "live": "Ar GPS laiks tiek pārrēķināts visu ceļu.",
+    "exact": "Precīzāks laiks pa ceļu",
+    "exactNote": "Meklējums un jūsu atrašanās vieta tiek nosūtīti OpenStreetMap. Atrašanās vieta ceļā tiek sūtīta aptuveni ik pēc 5 minūtēm."
   },
   "lt": {
     "self": "Lietuvių",
@@ -2241,7 +2333,11 @@ const LANG = {
     "ex3": "Kelionė į namelį",
     "onTrip": "Kelyje",
     "waiting": "Laukiame kelionės",
-    "home": "Pradžia"
+    "home": "Pradžia",
+    "netErr": "Paieška šiuo metu neatsako. Pabandykite didesnę vietovę netoliese.",
+    "live": "Su GPS laikas perskaičiuojamas visą kelią.",
+    "exact": "Tikslesnis laikas keliu",
+    "exactNote": "Paieška ir jūsų vieta siunčiamos į OpenStreetMap. Kelyje vieta siunčiama maždaug kas 5 minutes."
   },
   "uk": {
     "self": "Українська",
@@ -2336,6 +2432,10 @@ const LANG = {
     "ex3": "Поїздка до хатинки",
     "onTrip": "У дорозі",
     "waiting": "Чекаємо на подорож",
-    "home": "На початок"
+    "home": "На початок",
+    "netErr": "Пошук зараз не відповідає. Спробуйте більше місто поблизу.",
+    "live": "З GPS час перераховується протягом усієї дороги.",
+    "exact": "Точніший час по дорозі",
+    "exactNote": "Пошук і ваше місцеперебування надсилаються до OpenStreetMap. У дорозі місцеперебування надсилається приблизно кожні 5 хвилин."
   }
 };

@@ -59,6 +59,8 @@ button:focus-visible,input:focus-visible,[tabindex]:focus-visible{outline:4px so
 .sr{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:end}.sr .quiet{min-height:50px}
 .note{font-size:14px;margin:6px 0 0}.note a{color:inherit}
 #fd2 label::first-letter{text-transform:uppercase}
+.chk{display:flex;align-items:center;gap:12px;min-height:48px;margin-top:8px;cursor:pointer}.chk input{width:26px;height:26px;flex:none;margin:0;accent-color:var(--acc)}
+#hint.live::before{content:"";display:inline-block;width:11px;height:11px;border-radius:50%;background:#23b26d;margin-right:8px}
 #got{font-weight:700;margin:6px 0 0}#got:empty,#pm:empty{display:none}
 #shelf{display:flex;gap:10px;overflow-x:auto;padding:10px 12px calc(10px + env(safe-area-inset-bottom,0px));background:var(--card)}
 #shelf button{flex:none;height:78px;border-radius:20px;background:var(--soft);display:flex;align-items:center;gap:8px;padding:6px 16px 6px 8px;text-align:left;border:4px solid transparent}
@@ -79,7 +81,7 @@ h2{font-size:28px;font-weight:800;line-height:1.05;margin:0}
 label,legend{font-weight:700;display:block;padding:0}
 fieldset{border:0;padding:0;margin:0 0 16px}
 .f{margin-bottom:16px}
-input:not([type=radio]){font:inherit;font-size:17px;color:inherit;width:100%;height:50px;border-radius:14px;border:2px solid var(--line);background:var(--card);padding:0 12px;margin-top:4px}
+input:not([type=radio],[type=checkbox]){font:inherit;font-size:17px;color:inherit;width:100%;height:50px;border-radius:14px;border:2px solid var(--line);background:var(--card);padding:0 12px;margin-top:4px}
 .row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
 .pick{display:grid;grid-template-columns:repeat(auto-fill,minmax(84px,1fr));gap:8px;margin-top:4px}
 .two{grid-template-columns:repeat(2,minmax(0,1fr))}
@@ -131,8 +133,8 @@ input:not([type=radio]){font:inherit;font-size:17px;color:inherit;width:100%;hei
 <fieldset id="kinds"><legend data-t="what"></legend><div class="pick two"><label><input type="radio" name="kind" id="k2" value="reise" checked><span data-t="trip"></span></label><label><input type="radio" name="kind" id="k1" value="vente"><span data-t="event"></span></label></div></fieldset>
 <div class="row f" id="when"><div><label for="fd" id="ld"></label><input type="date" id="fd"></div><div><label for="fk" id="lk"></label><input type="time" id="fk"></div></div>
 <div id="trip"><div class="f"><label for="fp" data-t="place"></label><div class="sr"><input id="fp" maxlength="120" autocomplete="off" enterkeyhint="search"><button type="button" class="quiet" id="find" data-t="search"></button></div>
-<div id="res" role="status"></div><p id="got"></p><p style="margin:8px 0 0"><button type="button" class="quiet" id="here" data-t="here"></button></p><p class="note"><span data-t="privacy"></span> <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap</a></p></div>
-<fieldset><legend data-t="dur"></legend><div class="row" id="fd2"><div><label for="fh1" id="lh"></label><input type="number" id="fh1" min="0" max="99" inputmode="numeric"></div><div><label for="fm1" id="lm"></label><input type="number" id="fm1" min="0" max="59" inputmode="numeric"></div></div><p class="note" id="pm"></p></fieldset></div>
+<div id="res" role="status"></div><p id="got"></p><p style="margin:8px 0 0"><button type="button" class="quiet" id="here" data-t="here"></button></p><label class="chk"><input type="checkbox" id="ex"><span data-t="exact"></span></label><p class="note"><span id="priv"></span> <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap</a> · <a href="https://www.openstreetmap.org/fixthemap" target="_blank" rel="noopener">Fix the map</a> · <a href="https://www.geonames.org" target="_blank" rel="noopener">GeoNames</a></p></div>
+<fieldset><legend data-t="dur"></legend><div class="row" id="fd2"><div><label for="fh1" id="lh"></label><input type="number" id="fh1" min="0" max="99" inputmode="numeric"></div><div><label for="fm1" id="lm"></label><input type="number" id="fm1" min="0" max="59" inputmode="numeric"></div></div><p class="note" id="pm"></p><p class="note" id="lv" data-t="live"></p></fieldset></div>
 <div class="f"><label for="ft" data-t="name"></label><input id="ft" maxlength="40" autocomplete="off"></div>
 <fieldset><legend data-t="goal"></legend><div class="pick" id="pg"></div></fieldset>
 <fieldset><legend data-t="who"></legend><div class="pick" id="pv"></div></fieldset>
@@ -145,7 +147,7 @@ input:not([type=radio]){font:inherit;font-size:17px;color:inherit;width:100%;hei
 <script src="lang.js"></script>
 <script>
 {
-const VERSION='0.2';
+const VERSION='0.3';
 const $=i=>document.getElementById(i),MIN=6e4,HOUR=36e5,NS='http://www.w3.org/2000/svg';
 const still=matchMedia('(prefers-reduced-motion:reduce)').matches;
 const p=(d,f,x='')=>`<path d="${d}" fill="${f}" ${x}/>`,c=(x,y,r,f)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${f}"/>`,r=(x,y,w,h,f,q=0)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${q}" fill="${f}"/>`,l=(d,s,w)=>`<path d="${d}" fill="none" stroke="${s}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"/>`;
@@ -263,7 +265,7 @@ const pick=(o,m)=>Object.fromEntries(Object.entries(o).filter(([,v])=>modeOf(v)=
 const all=(m=mode)=>{const own=pick(items,m);return Object.keys(own).length?own:pick(examples,m)};
 const isEx=id=>!items[id]&&!!examples[id];
 const save=()=>{LS.set('items',items);LS.set('stick',stick)};
-const clean=d=>({title:String(d.title||'').slice(0,40),kind:d.kind==='reise'?'reise':'vente',created:+d.created||T0,start:+d.start||0,target:+d.target||T0,goal:GOAL[d.goal]?d.goal:'gave',veh:VEH[d.veh]?d.veh:'bil',dest:Number.isFinite(d.dest?.lat)&&Number.isFinite(d.dest?.lon)?{lat:d.dest.lat,lon:d.dest.lon,name:String(d.dest.name||'')}:null,gps:d.gps&&['D','T','t','p','p0','n','last'].every(k=>Number.isFinite(d.gps[k]))?d.gps:null,opened:Object.fromEntries(Object.entries(d.opened||{}).filter(([,v])=>STK[v]))});
+const clean=d=>({title:String(d.title||'').slice(0,40),kind:d.kind==='reise'?'reise':'vente',created:+d.created||T0,start:+d.start||0,target:+d.target||T0,goal:GOAL[d.goal]?d.goal:'gave',veh:VEH[d.veh]?d.veh:'bil',dest:Number.isFinite(d.dest?.lat)&&Number.isFinite(d.dest?.lon)?{lat:d.dest.lat,lon:d.dest.lon,name:String(d.dest.name||'')}:null,gps:d.gps&&['D','T','t','p','p0','n','last'].every(k=>Number.isFinite(d.gps[k]))?{...d.gps,r:['left','d'].every(k=>Number.isFinite(d.gps.r?.[k]))&&d.gps.R0>0?d.gps.r:null}:null,exact:d.exact===true,opened:Object.fromEntries(Object.entries(d.opened||{}).filter(([,v])=>STK[v]))});
 for(const k in items)items[k]=clean(items[k]);
 stick=stick.filter(x=>STK[x]);
 try{navigator.storage?.persist?.()}catch{}
@@ -355,7 +357,7 @@ function render(){
   $('delay').children[0].hidden=$('delay').children[1].hidden=!!live;
   $('gps').textContent=tr(live?'gpsOff':'gpsOn');
   const hint=isEx(sel)?tr('example'):lost?tr('gpsWait'):wait?tr('tapGift'):live?tr('stonesLeft',{n:left}):ph.done?tr('hurra'):tr('stone',{x:ph.step});
-  if($('hint').textContent!==hint)$('hint').textContent=hint;$('hint').hidden=false;
+  if($('hint').textContent!==hint)$('hint').textContent=hint;$('hint').hidden=false;$('hint').classList.toggle('live',!!live&&!lost);
   if(ph.under&&!live&&it.dest&&!it.gps&&!isEx(sel))autoGps(sel);
   const W=$('stage').clientWidth,H=$('stage').clientHeight;if(!W||!H)return;
   const s1=[sel,it.goal,it.veh,W,H,night,lang,$('read').offsetHeight,$('foot').offsetHeight].join();
@@ -405,16 +407,30 @@ function startGps(id){
   gps.watch=navigator.geolocation.watchPosition(onFix,e=>{if(e.code===1){stopGps(id);toast(tr('gpsDenied'));render()}},{enableHighAccuracy:true,maximumAge:5000,timeout:60000});awake();
 }
 async function autoGps(id){if(tried[id]||gps.id)return;tried[id]=1;try{if((await navigator.permissions.query({name:'geolocation'})).state==='granted')startGps(id)}catch{}}
+let routed=0;
+async function road(a,b){ // kjøretid langs veien, bare når brukeren har slått det på. Høyst ett kall i sekundet
+  await new Promise(r=>setTimeout(r,Math.max(0,routed+1100-Date.now())));routed=Date.now();
+  const r=await fetch(`https://routing.openstreetmap.de/routed-car/route/v1/driving/${a.lon.toFixed(5)},${a.lat.toFixed(5)};${b.lon.toFixed(5)},${b.lat.toFixed(5)}?overview=false`,{referrerPolicy:'strict-origin-when-cross-origin'});
+  const s=r.ok&&(await r.json()).routes?.[0]?.duration;if(!(s>0))throw 0;return s*1e3;
+}
+async function askRoad(id,here,d){
+  if(gps.asked&&Date.now()-gps.asked<5*MIN||gps.from&&dist(gps.from,here)<500)return;
+  gps.asked=Date.now();gps.from=here;const it=items[id],to=it.dest;
+  try{const left=await road(here,to),g=items[id]?.gps;if(!g?.on||items[id].dest.lat!==to.lat||items[id].dest.lon!==to.lon)return;
+    if(!g.r)g.R0=left/Math.max(.02,Math.min(1,d/g.D)); // samme plass på veien som før første svar
+    g.r={left,d};save()}catch{gps.from=null}
+}
 function onFix(pos){
   const id=gps.id,it=items[id],now=Date.now(),acc=pos.coords.accuracy;
   if(!it?.dest||it.kind!=='reise'||now<it.start||now>=it.target&&!it.gps?.on)return halt();
   if(acc>3000)return;
-  const d=dist({lat:pos.coords.latitude,lon:pos.coords.longitude},it.dest);let g=it.gps;
+  const here={lat:pos.coords.latitude,lon:pos.coords.longitude},d=dist(here,it.dest);let g=it.gps;
   if(!g?.on||now-g.last>=20*MIN){ // start, også hvis GPS slås på midt i turen
     const T=Math.max(5*MIN,it.target-now),p0=Math.min(.9,Math.max(0,(now-it.start)/(it.target-it.start)));
     g=it.gps={on:true,D:Math.max(d,1),T,t:now,p0:p0<.03?0:p0,p:p0<.03?0:p0,n:Math.max(4,Math.min(12,Math.round((it.target-it.start)/MIN/10))),last:now};
   }
-  const f=Math.min(2,d/g.D),q=1-f;
+  if(it.exact&&d>1000)askRoad(id,here,d);
+  const f=Math.min(2,g.r?g.r.left*d/g.r.d/g.R0:d/g.D),q=1-f;
   g.p=Math.max(g.p,g.p0+(1-g.p0)*Math.max(0,q));
   // Først forventet reisetid, så mer og mer farten dere faktisk har holdt
   const w=q>.08?Math.min(.85,q*1.6):0,left=Math.max(MIN,(1-w)*g.T*f+(w?w*(now-g.t)*f/q:0));
@@ -436,41 +452,58 @@ $('snd').onclick=()=>{quiet=!quiet;LS.set('quiet',quiet);sndT();tune([523])};
 let editing=null,fmode='vente',dest=null,durSet=false,askedAt=0;const fm=$('fm'),z=n=>String(n).padStart(2,'0');
 const dv=t=>{const d=new Date(t);return`${d.getFullYear()}-${z(d.getMonth()+1)}-${z(d.getDate())}`},tv=t=>{const d=new Date(t);return z(d.getHours())+':'+z(d.getMinutes())};
 const isTrip=()=>fmode==='tur'||fm.kind.value==='reise';
-function kindUI(){const t=isTrip();$('kinds').hidden=$('when').hidden=fmode==='tur';$('trip').hidden=!t;$('ld').textContent=tr(t?'leaveDay':'day');$('lk').textContent=tr(t?'leaveTime':'timeOpt');$('got').textContent=dest?'✓ '+(dest.name||dest.lat.toFixed(4)+', '+dest.lon.toFixed(4)):''}
+function kindUI(){const t=isTrip();$('kinds').hidden=$('when').hidden=fmode==='tur';$('trip').hidden=!t;$('ld').textContent=tr(t?'leaveDay':'day');$('lk').textContent=tr(t?'leaveTime':'timeOpt');$('priv').textContent=tr($('ex').checked?'exactNote':'privacy');$('lv').hidden=!dest;$('got').textContent=dest?'✓ '+(dest.name||dest.lat.toFixed(4)+', '+dest.lon.toFixed(4)):''}
 function setDur(m){$('fh1').value=Math.floor(m/60);$('fm1').value=m%60}
 function openForm(id,focus){
   const it=id&&all()[id];editing=it?id:null;fmode=mode;$('err').textContent='';$('res').textContent='';$('pm').textContent='';
   $('fh').textContent=tr(it?'edit':fmode==='tur'?'onTrip':'waiting');$('del').hidden=!it;$('ok').textContent=tr(!it&&fmode==='tur'?'now':'save');
-  fm.kind.value=it?.kind||'reise';$('ft').value=it?.title||'';$('fp').value='';dest=it?.dest||null;durSet=!!it&&!isEx(id);
+  fm.kind.value=it?.kind||'reise';$('ft').value=it?.title||'';$('fp').value='';dest=it?.dest||null;$('ex').checked=!!it?.exact;loadPlaces();durSet=!!it&&!isEx(id);
   const s=it?(it.kind==='reise'?it.start:it.target):midn(Date.now(),1);
   $('fd').value=dv(s);$('fk').value=it&&(it.kind==='reise'||s!==midn(s))?tv(s):'';
   setDur(it?.kind==='reise'?Math.max(1,Math.round((it.target-it.start)/MIN)):60);
   fm.goal.value=it?.goal||'gave';fm.veh.value=it?.veh||'bil';kindUI();$('form').showModal();$('form').scrollTop=0;if(focus)$(focus).focus();
 }
-fm.addEventListener('change',e=>{if(e.target.name==='kind')kindUI()});
+fm.addEventListener('change',e=>{if(e.target.name==='kind')kindUI();if(e.target.id==='ex'){kindUI();if(dest)guess(dest)}});
 $('fd2').addEventListener('input',()=>{durSet=true;$('pm').textContent=''});
 const whereNow=()=>new Promise((ok,no)=>navigator.geolocation?navigator.geolocation.getCurrentPosition(p=>ok({lat:p.coords.latitude,lon:p.coords.longitude}),no,{maximumAge:6e4,timeout:15000}):no());
 async function setDest(d){
   dest=d;$('res').textContent='';kindUI();if(d.name&&!$('ft').value)$('ft').value=d.name.split(',')[0].slice(0,40);
+  guess(d);
+}
+async function guess(d){
   if(durSet)return;
-  try{const km=dist(await whereNow(),d)/1e3*1.3;if(dest!==d||durSet||km<.5)return;
+  try{const a=await whereNow();
+    if($('ex').checked)try{const t=await road(a,d);if(dest===d&&!durSet){setDur(Math.max(1,Math.round(t/MIN)));$('pm').textContent=tr('estimate')}return}catch{}
+    const km=dist(a,d)/1e3*1.3;if(dest!==d||durSet||km<.5)return;
     setDur(Math.max(5,Math.round(km/(km<15?35:km<60?55:km<200?70:80)*12)*5));$('pm').textContent=tr('estimate')}catch{}
 }
+/* Steder i Europa med over 1000 innbyggere ligger i places.txt, så søket virker også uten nett */
+let places=null;
+const plain=t=>t.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/ø/g,'o').replace(/æ/g,'ae').replace(/ß/g,'ss').replace(/ł/g,'l').replace(/đ/g,'d').replace(/ı/g,'i').replace(/[-’']/g,' ');
+const loadPlaces=()=>places??=fetch('places.txt').then(r=>{if(!r.ok)throw 0;return r.text()}).then(t=>{let c='';const o=[];for(const x of t.split('\n')){if(x[0]==='#'){c=x.slice(1);continue}const v=x.split('\t');if(v.length===4)o.push([v[0],c,+v[1],+v[2],+v[3],plain(v[0])])}return o}).catch(()=>{places=null;return[]});
+const HOME={nb:'NO',en:'GB',sv:'SE',da:'DK',cs:'CZ',sl:'SI',el:'GR',et:'EE',uk:'UA'};
+async function near(q){
+  const k=plain(q.split(',')[0].trim()),h=HOME[lang]||lang.toUpperCase();if(k.length<2)return[];
+  const land=fmt('land',()=>new Intl.DisplayNames([lang,'en'],{type:'region'}));
+  return(await loadPlaces()).filter(p=>p[5].startsWith(k)).map(p=>[p[4]+(p[5]===k?60:0)+(p[1]===h?25:0),p]).sort((a,b)=>b[0]-a[0]).slice(0,5).map(([,p])=>({lat:p[2],lon:p[3],name:p[0]+', '+land.of(p[1])}));
+}
+const showHits=a=>$('res').replaceChildren(...a.map(x=>{const e=document.createElement('button');e.type='button';e.textContent=x.name;e.onclick=()=>setDest(x);return e}));
+$('fp').addEventListener('input',async()=>{const q=$('fp').value,a=await near(q);if($('fp').value===q)showHits(a)});
 const found={};
 $('find').onclick=async()=>{
   const q=$('fp').value.trim();if(!q)return $('fp').focus();
   const ll=q.match(/^(-?\d{1,2}(?:\.\d+)?)[,\s]+(-?\d{1,3}(?:\.\d+)?)$/);if(ll&&Math.abs(ll[1])<=90&&Math.abs(ll[2])<=180)return setDest({lat:+ll[1],lon:+ll[2],name:''});
-  const key=lang+q.toLowerCase(),b=$('find');b.disabled=true;$('res').textContent='…';
+  const key=lang+q.toLowerCase(),b=$('find');b.disabled=true;const local=await near(q);if(local.length)showHits(local);else $('res').textContent='…';
+  let err='notFound';
   try{
     if(!found[key]){ // Nominatim tillater høyst ett søk i sekundet
       await new Promise(r=>setTimeout(r,Math.max(0,askedAt+1100-Date.now())));askedAt=Date.now();
       const r=await fetch('https://nominatim.openstreetmap.org/search?'+new URLSearchParams({format:'jsonv2',limit:5,'accept-language':lang,q}),{referrerPolicy:'strict-origin-when-cross-origin'});
       if(!r.ok)throw 0;found[key]=(await r.json()).map(x=>({lat:+x.lat,lon:+x.lon,name:String(x.display_name||'').slice(0,120)})).filter(x=>Number.isFinite(x.lat)&&Number.isFinite(x.lon));
     }
-    if(!found[key].length)throw 0;
-    $('res').replaceChildren(...found[key].map(x=>{const e=document.createElement('button');e.type='button';e.textContent=x.name;e.onclick=()=>setDest(x);return e}));
-  }catch{$('res').textContent=tr('notFound')}
-  b.disabled=false;
+  }catch{err='netErr'}
+  b.disabled=false;if($('fp').value.trim()!==q||dest&&local.some(x=>x.name===dest.name))return;
+  if(found[key]?.length)showHits(found[key]);else if(!local.length)$('res').textContent=tr(err);
 };
 $('fp').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();$('find').click()}});
 $('here').onclick=async()=>{$('res').textContent=tr('gpsWait');try{await setDest({...await whereNow(),name:''})}catch{$('res').textContent=tr('gpsDenied')}};
@@ -492,7 +525,7 @@ fm.addEventListener('submit',e=>{e.preventDefault();
   const id=fresh?'n'+now.toString(36)+Math.random().toString(36).slice(2,6):editing,D=trip?dest:null;
   const keep=!fresh&&sameDur&&old.dest?.lat===D?.lat&&old.dest?.lon===D?.lon;
   if(!keep&&gps.id===id)halt();
-  items[id]={title:$('ft').value.trim()||tr(fm.goal.value),kind:trip?'reise':'vente',created:fresh?now:old.created,start:trip?t:0,target,goal:fm.goal.value,veh:fm.veh.value,dest:D,gps:keep?old.gps:null,opened:fresh?{}:old.opened};
+  items[id]={title:$('ft').value.trim()||tr(fm.goal.value),kind:trip?'reise':'vente',created:fresh?now:old.created,start:trip?t:0,target,goal:fm.goal.value,veh:fm.veh.value,dest:D,exact:trip&&$('ex').checked,gps:keep?old.gps:null,opened:fresh?{}:old.opened};
   mode=modeOf(items[id]);sel=id;LS.set('sel',id);partied[id]=0;shown=null;save();$('form').close();show(false);
   if(mode==='tur'&&D&&!keep)startGps(id);
 });
