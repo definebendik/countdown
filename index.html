@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="nb"><head><meta charset="utf-8">
+<title>Hvor lenge til</title>
+<meta name="claude:search" content="A Norwegian visual countdown app for children. A car, train, plane, boat, rocket or dinosaur moves along a winding road towards a drawn goal such as a beach, a cabin or a birthday cake, and numbered stones show how many nights, hours or minutes are left. Add several countdowns, follow a journey until arrival, and collect one sticker per stone passed. Also: nedtelling, visual timer, advent-style countdown.">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="description" content="En visuell nedtelling for barn: se hvor mange netter, timer eller minutter det er igjen.">
+<meta name="theme-color" content="#54c3f1">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Hvor lenge til"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="assets/icon-192.png"><link rel="apple-touch-icon" href="assets/icon-180.png">
+<style>
+@font-face{font-family:"Baloo 2";src:url(assets/baloo-2.woff2) format("woff2");font-weight:400 800;font-display:swap}
+:root{color-scheme:light;--ink:#12304a;--card:#fff;--soft:#e3f1f8;--line:#7f9db3;--acc:#d8321f;--top:#54c3f1;--low:#c9f0fb;--pad:env(safe-area-inset-top,0px)}
+:root.night{color-scheme:dark;--ink:#fff;--card:#1c2560;--soft:#2c387f;--line:#8f9be0;--acc:#ff8a5c;--top:#17205c;--low:#6a5bb5}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%;margin:0}
+body{background:var(--card);color:var(--ink);font:500 17px/1.35 "Baloo 2",ui-rounded,"Arial Rounded MT Bold",system-ui,sans-serif;display:grid;grid-template:minmax(0,1fr) auto/minmax(0,1fr);overflow:hidden}
+main{position:relative;overflow:hidden;background:linear-gradient(var(--top),var(--low) 60%)}
+#scene{position:absolute;inset:0;width:100%;height:100%;display:block}
+#read{position:absolute;left:max(18px,env(safe-area-inset-left));top:calc(10px + var(--pad));right:16px;pointer-events:none}
+h1{font-size:19px;font-weight:700;line-height:1.15;margin:0;padding:4px 112px 0 0;min-height:46px;overflow-wrap:anywhere;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+#num{font-weight:800;font-size:clamp(46px,13vmin,104px);line-height:.95;margin:0;white-space:nowrap}
+#num small{font-size:.5em;font-weight:700}
+#sub,#like{margin:2px 0 0;font-weight:700}
+#like{font-weight:500}
+nav{position:absolute;right:max(12px,env(safe-area-inset-right));top:calc(12px + var(--pad));display:flex;gap:8px}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:none;touch-action:manipulation}
+button:focus-visible,input:focus-visible,[tabindex]:focus-visible{outline:4px solid #ffd23e;outline-offset:2px}
+.voice h1{padding-right:168px}
+.round{width:48px;height:48px;border-radius:50%;background:var(--card);display:grid;place-items:center;padding:0}
+.round svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+[hidden]{display:none!important}
+#hint{position:absolute;left:50%;bottom:10px;transform:translateX(-50%);background:var(--card);border-radius:99px;padding:5px 16px;font-size:15px;font-weight:700;text-align:center;width:max-content;max-width:calc(100% - 24px)}
+#delay{position:absolute;right:12px;bottom:10px;display:flex;gap:6px}
+#delay button{background:var(--card);border-radius:99px;min-height:44px;padding:0 14px;font-weight:700;font-size:15px}
+#delay:not([hidden])~#hint{left:12px;transform:none;max-width:calc(100% - 212px);bottom:14px;font-size:14px;line-height:1.15}
+#shelf{display:flex;gap:10px;overflow-x:auto;padding:10px 12px calc(10px + env(safe-area-inset-bottom,0px));background:var(--card)}
+#shelf button{flex:none;height:78px;border-radius:20px;background:var(--soft);display:flex;align-items:center;gap:8px;padding:6px 16px 6px 8px;text-align:left;border:4px solid transparent}
+#shelf button[aria-current=true]{border-color:var(--acc)}
+#shelf svg{width:54px;height:54px;flex:none}
+#shelf b{display:block;font-weight:700;font-size:15px;line-height:1.1;max-width:130px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#shelf span span{font-size:18px;font-weight:800;line-height:1.15;display:block}
+#shelf #add{background:var(--acc);color:#fff;width:78px;justify-content:center;padding:0}
+.night #shelf #add{color:#2a0d00}
+#add svg{width:36px;height:36px;stroke:currentColor;stroke-width:3.4;stroke-linecap:round;fill:none}
+@media(max-height:480px){body{grid-template:minmax(0,1fr)/minmax(0,1fr) auto}#shelf{flex-direction:column;overflow:hidden auto;padding-right:max(12px,env(safe-area-inset-right))}#shelf button{width:172px}#shelf svg{width:40px;height:40px}#shelf b{max-width:76px}#shelf span span{font-size:15px}#num{font-size:44px}h1{font-size:16px}#like{display:none}}
+.night nav .round,.night #hint,.night #delay button{background:var(--soft)}
+dialog{border:0;border-radius:28px;background:var(--card);color:var(--ink);padding:22px;width:min(560px,calc(100% - 24px));max-height:calc(100% - 24px);overflow:auto}
+dialog::backdrop{background:#0a1a3acc}
+h2{font-size:28px;font-weight:800;line-height:1.05;margin:0}
+.head{display:flex;align-items:center;gap:10px;margin-bottom:14px}.head h2{flex:1}.head .round{background:var(--soft)}
+label,legend{font-weight:700;display:block;padding:0}
+fieldset{border:0;padding:0;margin:0 0 16px}
+.f{margin-bottom:16px}
+input:not([type=radio]){font:inherit;font-size:17px;color:inherit;width:100%;height:50px;border-radius:14px;border:2px solid var(--line);background:var(--card);padding:0 12px;margin-top:4px}
+.row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.pick{display:grid;grid-template-columns:repeat(auto-fill,minmax(84px,1fr));gap:8px;margin-top:4px}
+.two{grid-template-columns:repeat(2,minmax(0,1fr))}
+.pick label{position:relative;background:var(--soft);border-radius:16px;border:4px solid transparent;text-align:center;font-size:14px;padding:6px 4px;line-height:1.2;cursor:pointer;min-height:48px;display:grid;place-items:center}
+.pick input{position:absolute;opacity:0}
+.pick label:has(:checked){border-color:var(--acc)}
+.pick label:has(:focus-visible){outline:4px solid #ffd23e}
+.pick svg{width:56px;height:56px;display:block;margin:auto}
+.big{background:var(--acc);color:#fff;border-radius:18px;min-height:54px;padding:0 22px;font-weight:800;font-size:19px;flex:1}
+.night .big{color:#2a0d00}
+.quiet{background:var(--soft);border-radius:18px;min-height:54px;padding:0 18px;font-weight:700}
+.acts{display:flex;gap:10px}
+#err{color:var(--acc);font-weight:700;margin:0 0 10px}#err:empty{display:none}
+#stick{display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:10px;list-style:none;padding:0;margin:14px 0 0}
+#stick li{background:var(--soft);border-radius:20px;text-align:center;padding:8px 4px;font-weight:700;font-size:15px}
+#stick svg{width:64px;height:64px;display:block;margin:auto}#stick .no svg{opacity:.22;filter:grayscale(1)}
+#toast{position:fixed;left:50%;bottom:120px;transform:translateX(-50%);background:#12304a;color:#fff;border-radius:18px;padding:8px 10px 8px 18px;display:flex;gap:12px;align-items:center;font-weight:700;width:max-content;max-width:calc(100% - 24px);z-index:5}
+#toast button{background:#ffd23e;color:#12304a;border-radius:12px;min-height:44px;padding:0 14px;font-weight:800}
+.hit{cursor:pointer}
+.ready>g{animation:hop 1s infinite ease-in-out;transform-box:fill-box;transform-origin:50% 100%}
+@keyframes hop{0%,60%,100%{transform:none}30%{transform:translateY(-7px) rotate(6deg)}}
+#bob{animation:bob .7s infinite alternate ease-in-out}@keyframes bob{to{transform:translateY(-2.5px)}}
+#jump.go{animation:jump .7s ease-out}@keyframes jump{40%{transform:translateY(-46px) rotate(-10deg)}75%{transform:none}87%{transform:translateY(-8px)}}
+.conf{position:absolute;width:12px;height:18px;border-radius:3px;pointer-events:none;animation:conf 1.5s cubic-bezier(.2,.7,.5,1) forwards}
+@keyframes conf{to{transform:translate(var(--x),var(--y)) rotate(var(--r));opacity:0}}
+@media(prefers-reduced-motion:reduce){*,*::before{animation:none!important}.conf{display:none}}
+</style></head><body>
+<main id="stage">
+<svg id="scene" role="group" aria-label="Veien frem til målet"></svg>
+<div id="read"><h1 id="ttl">Hvor lenge til</h1><p id="num" role="timer">…</p><p id="sub"></p><p id="like"></p></div>
+<nav>
+<button class="round" id="say" aria-label="Les høyt" hidden><svg viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9zM17 9q2 3 0 6M20 6q4 6 0 12"/></svg></button>
+<button class="round" id="alb" aria-label="Klistremerkene mine"><svg viewBox="0 0 24 24"><path d="m12 3 2.7 5.8 6.3.8-4.6 4.3 1.2 6.2L12 17l-5.6 3.1 1.2-6.2L3 9.6l6.3-.8z"/></svg></button>
+<button class="round" id="edit" aria-label="Endre nedtellingen"><svg viewBox="0 0 24 24"><path d="m4 20 1-5L16 4l4 4L9 19zM13 7l4 4"/></svg></button>
+</nav>
+<div id="delay" hidden><button data-d="-10" aria-label="10 minutter kortere">−10 min</button><button data-d="10" aria-label="10 minutter lengre">+10 min</button></div>
+<div id="hint"></div>
+</main>
+<div id="shelf" role="group" aria-label="Nedtellinger"></div>
+
+<dialog id="form" aria-labelledby="fh"><form id="fm" novalidate>
+<div class="head"><h2 id="fh">Ny nedtelling</h2><button type="button" class="round" data-close aria-label="Lukk"><svg viewBox="0 0 24 24"><path d="M5 5l14 14M19 5 5 19"/></svg></button></div>
+<fieldset><legend>Hva teller vi ned til?</legend><div class="pick two"><label><input type="radio" name="kind" id="k1" value="vente" checked>Noe som skal skje</label><label><input type="radio" name="kind" id="k2" value="reise">En reise</label></div></fieldset>
+<div class="f"><label for="ft">Navn</label><input id="ft" maxlength="40" autocomplete="off" placeholder="For eksempel Bursdagen min"></div>
+<div class="row f"><div><label for="fd" id="ld">Dag</label><input type="date" id="fd"></div><div><label for="fk" id="lk">Klokka (kan stå tom)</label><input type="time" id="fk"></div></div>
+<div id="trip"><div class="row f"><div><label for="fh1">Reisen tar, timer</label><input type="number" id="fh1" min="0" max="99" inputmode="numeric"></div><div><label for="fm1">og minutter</label><input type="number" id="fm1" min="0" max="59" inputmode="numeric"></div></div><div class="f"><button type="button" class="quiet" id="now">Vi drar nå</button></div></div>
+<fieldset><legend>Målet</legend><div class="pick" id="pg"></div></fieldset>
+<fieldset><legend>Hvem kjører veien?</legend><div class="pick" id="pv"></div></fieldset>
+<p id="err" role="alert"></p>
+<div class="acts"><button type="button" class="quiet" id="del">Slett</button><button class="big">Lagre</button></div>
+</form></dialog>
+<dialog id="album" aria-labelledby="ah"><div class="head"><h2 id="ah">Klistremerkene mine</h2><button type="button" class="round" data-close aria-label="Lukk"><svg viewBox="0 0 24 24"><path d="M5 5l14 14M19 5 5 19"/></svg></button></div><p id="ac" style="margin:0"></p><ul id="stick"></ul><p><button class="quiet" id="snd"></button></p></dialog>
+<div id="toast" role="status" hidden><span></span><button>Angre</button></div>
+
+<script>
+{
+const $=i=>document.getElementById(i),MIN=6e4,HOUR=36e5,NS='http://www.w3.org/2000/svg';
+const still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const p=(d,f,x='')=>`<path d="${d}" fill="${f}" ${x}/>`,c=(x,y,r,f)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${f}"/>`,r=(x,y,w,h,f,q=0)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${q}" fill="${f}"/>`,l=(d,s,w)=>`<path d="${d}" fill="none" stroke="${s}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"/>`;
+
+/* Mål: tegnet i 100x100, bakken på y=96 */
+const GOAL={
+strand:['Strand',['#8fdcc8','#ffe3a0','#f7cb74'],()=>p('M4 96q46-18 92 0z','#e0a94e')+l('M34 92q-6-34 6-62','#9a5b2c',7)+l('M37 88q-4-30 5-56','#c07a3f',2.5)+p('M40 32Q18 14 4 34q18-8 36-2zM40 32Q30 6 10 8q20 6 30 24zM40 32q6-26 28-22-20 4-28 22zM40 32q22-14 36 6-18-10-36-6z','#1f9d5a')+p('M40 32Q24 24 14 46q12-12 26-14z','#157a45')+l('M74 92 68 46','#fff',3)+p('M44 56q18-26 48-8z','#ff5a3c')+p('M56 53q6-14 12-14 8 4 10 11z','#fff')+c(56,90,6,'#fff')+p('M56 84a6 6 0 0 1 0 12z','#3aa0ff')],
+hytte:['Hytte',['#a9c6dd','#6fb07a','#4d9660'],()=>p('M-6 96 34 14l40 82z','#7893ab')+p('M34 14 20 43l8-4 6 6 8-7 7 5z','#fff')+p('M34 14l40 82H44z','#5f7a94')+p('M34 14l14 30-6-6-6 7z','#dbe8f2')+r(38,60,50,36,'#a5562f')+l('M38 72h50M38 84h50','#8a431f',2)+p('M30 63 63 36l33 27z','#5a2b17')+p('M30 63 63 36l5 4-28 23z','#7b4126')+r(74,36,8,16,'#6d7580')+r(56,74,14,22,'#ffd23e',2)+r(74,70,10,10,'#ffe98a',1)],
+bursdag:['Bursdag',['#ffc2d4','#ff9dbb','#f77fa4'],()=>`<ellipse cx="50" cy="94" rx="46" ry="6" fill="#fff"/>`+r(12,58,76,34,'#ff6f91',8)+r(24,34,52,28,'#fff3d6',8)+p('M12 66q0-8 8-8h60q8 0 8 8v4q-6 10-12 0-7 12-13 0-6 10-13 0-7 12-13 0-6 10-12 0-7 10-13 0z','#fff')+p('M24 42q0-8 8-8h36q8 0 8 8-6 10-13 0-6 10-13 0-7 10-13 0-7 10-13 0z','#ff5a3c')+[34,50,66].map((x,i)=>r(x-2.5,16,5,18,['#3aa0ff','#23b26d','#8a5cf0'][i],2)+p(`M${x} 2q8 10 0 13-8-3 0-13z`,'#ffb400')).join('')],
+jul:['Jul',['#d6e9f5','#eef7fc','#ffffff'],()=>r(43,82,14,14,'#8a4b25')+p('M50 8 16 86h68z','#157a45')+p('M50 8 24 44q12 6 26 0t26 0zM50 26 16 66q16 8 34 0t34 0zM50 48 8 87q20 8 42 0t42 0z','#23a05c')+l('M34 42q18 8 32-3M24 65q28 10 50-3M18 85q34 8 62-3','#ffd23e',3)+c(42,56,5,'#ff5a3c')+c(62,60,5,'#3aa0ff')+c(32,78,5,'#ffb400')+c(56,78,5,'#ff5a3c')+c(72,76,5,'#fff')+p('m50 0 3.5 8 8.5 1-6 6 1.5 8.5L50 19l-7.5 4.5L44 15l-6-6 8.5-1z','#ffd23e')],
+tivoli:['Tivoli',['#c4b5ff','#8fd36b','#6bbb4e'],()=>l('M50 44 28 96M50 44l22 52','#4a4f8c',5)+`<circle cx="50" cy="44" r="36" fill="none" stroke="#fff" stroke-width="4"/>`+l('M50 8v72M14 44h72M24.5 18.5l51 51M75.5 18.5l-51 51','#fff',2)+[0,1,2,3,4,5,6,7].map(i=>{const a=i*Math.PI/4,x=50+36*Math.cos(a),y=44+36*Math.sin(a);return p(`M${x-7} ${y}h14q0 11-7 11t-7-11z`,['#ff5a3c','#ffd23e','#3aa0ff','#23b26d'][i%4])+l(`M${x-7} ${y}q7-9 14 0`,'#12304a',1.5)}).join('')+c(50,44,6,'#ff5a3c')+r(18,93,64,5,'#4a4f8c',2)],
+besok:['Besøk',['#a5dba0','#7cc96a','#5fb350'],()=>r(18,46,64,50,'#ffd76a')+r(64,46,18,50,'#f2b93d')+p('M8 50 50 12l42 38z','#d8321f')+p('M8 50 50 12l6 6-36 32z','#ff6a4d')+r(66,18,9,18,'#8a4b25')+r(42,66,17,30,'#2b7fc4',3)+c(55,82,1.8,'#ffd23e')+r(24,58,13,14,'#d9f4ff',2)+r(64,58,13,14,'#d9f4ff',2)+l('M30.5 58v14M24 65h13M70.5 58v14M64 65h13','#fff',2)+c(14,90,9,'#23a05c')+c(88,90,9,'#1c8a4d')],
+gave:['Noe gøy',['#ffd0a0','#ffb86b','#f79f45'],()=>r(16,46,68,50,'#3aa0ff',5)+r(62,46,22,50,'#2584dd',5)+r(10,34,80,17,'#5cb5ff',5)+r(43,34,14,62,'#ffd23e')+p('M50 34Q20 34 24 18t26 16q0-26 22-20t-22 20z','#ff5a3c')+p('M50 34q-18-2-18-9t18 9q2-16 14-13t-14 13z','#c93a20')]};
+
+/* Kjøretøy: 100x70, ser mot høyre, bakken på y=68 */
+const wh=(x,y=58,q=10)=>c(x,y,q,'#22303f')+c(x,y,q*.45,'#dfe8ee');
+const VEH={
+bil:['Bil',()=>p('M6 56V42q0-8 9-9l9-2 12-17q3-4 8-4h20q6 0 9 4l12 17 9 4q5 2 5 8v13z','#ff4a33')+p('M6 48h93v8H6z','#c92f1c')+p('M33 31l9-13q1-2 4-2h7v15zM58 16h6q3 0 5 3l8 12H58z','#c8f1ff')+c(94,42,4,'#ffe98a')+wh(26)+wh(76)],
+tog:['Tog',()=>r(4,8,34,50,'#2468d8',5)+r(11,16,20,17,'#c8f1ff',3)+r(34,28,54,30,'#2f86ff',10)+r(70,8,12,22,'#22303f',2)+r(66,4,20,8,'#ffd23e',3)+c(50,24,8,'#ffd23e')+r(4,48,86,7,'#ffd23e')+p('M88 50l11 14H84z','#ff5a3c')+wh(18,59,9)+wh(42,59,9)+wh(66,59,9)],
+fly:['Fly',()=>p('M4 14l13 2 13 20-18 4z','#ff5a3c')+p('M8 36q34-14 66-10 24 4 24 14t-24 12H36Q14 50 8 36z','#fff')+p('M10 41q40 8 88 0-2 11-24 11H36Q17 51 10 41z','#c5d6e2')+p('M80 27q12 3 16 9H80z','#3aa0ff')+[36,48,60,71].map(x=>c(x,34,3.6,'#3aa0ff')).join('')+p('M44 42h20L38 66H26z','#ff5a3c')],
+baat:['Båt',()=>l('M44 48V6','#8a4b25',4)+p('M48 6q34 14 36 36H48z','#fff')+p('M40 12Q18 26 16 42h24z','#ffd23e')+p('M4 46h92q-6 21-22 21H26Q10 67 4 46z','#ff4a33')+p('M6 53h87l-4 6H10z','#fff')],
+rakett:['Rakett',()=>p('M18 26 2 36l16 10z','#ffb400')+p('M18 30 9 36l9 6z','#ff5a3c')+p('M34 20 18 6l4 24zM34 52 18 66l4-24z','#d8321f')+p('M18 24q50-14 80 12-30 26-80 12z','#fff')+p('M18 40q50 4 80-4-30 26-80 12z','#c5d6e2')+p('M76 24q14 4 22 12-8 8-22 12 6-12 0-24z','#ff5a3c')+c(54,35,9,'#2468d8')+c(54,35,6,'#c8f1ff')],
+dino:['Dinosaur',()=>p('M4 32q12 14 26 6l4-6q4-8 20-8h6V12q0-8 10-9h14q12 1 12 11v6q-2 6-12 6h-8v14q-2 12-10 15v13H56V56H42v12H31V56Q8 54 4 32z','#23b26d')+p('M60 42q6 8 16 0-3 11-10 13H48z','#bff0c8')+p('M12 40l6-10 6 9zM28 34l6-12 7 7zM44 25l5-12 7 10z','#ffb400')+c(80,12,4.5,'#fff')+c(81.5,12,2.3,'#12304a')+l('M84 21h10','#12304a',2)]};
+
+const STK=[['Stjerne',()=>p('m30 5 8 16 18 3-13 13 3 18-16-9-16 9 3-18L4 24l18-3z','#ffc21a')+c(24,29,2.5,'#12304a')+c(36,29,2.5,'#12304a')+l('M25 36q5 5 10 0','#12304a',2.5)],
+['Hjerte',()=>p('M30 54Q2 34 6 18 12 4 30 17 48 4 54 18q4 16-24 36z','#ff4a6a')+l('M14 22q1-6 7-7','#ffc0cd',4)],
+['Fisk',()=>p('M42 30 57 16v28z','#ff8a1f')+p('M4 30q18-24 42 0-24 24-42 0z','#ffae34')+l('M24 19q6 11 0 22','#fff',4)+c(14,27,3,'#12304a')],
+['Sol',()=>l('M30 4v52M4 30h52M12 12l36 36M48 12 12 48','#ff9d1f',5)+c(30,30,16,'#ffd23e')+c(25,28,2.2,'#12304a')+c(35,28,2.2,'#12304a')+l('M25 34q5 5 10 0','#12304a',2.5)],
+['Blomst',()=>l('M30 34v22','#1f9d5a',5)+[0,1,2,3,4].map(i=>c(30+12*Math.sin(i*1.257),23-12*Math.cos(i*1.257),9,'#c06bff')).join('')+c(30,23,7,'#ffd23e')],
+['Is',()=>p('M16 30h28L30 58z','#d98f45')+c(21,24,11,'#ff9dbb')+c(39,24,11,'#8fe0c4')+c(30,14,11,'#fff3d6')+c(30,4,4,'#ff4a33')],
+['Sopp',()=>p('M22 32h16l3 20q-11 6-22 0z','#fff3d6')+p('M4 34Q6 6 30 6t26 28q-26 8-52 0z','#ff4a33')+c(18,22,5,'#fff')+c(34,15,5,'#fff')+c(44,27,4,'#fff')],
+['Marihøne',()=>c(30,14,9,'#22303f')+c(30,34,21,'#ff4a33')+l('M30 14v40','#22303f',3)+c(20,28,4,'#22303f')+c(40,28,4,'#22303f')+c(21,42,4,'#22303f')+c(39,42,4,'#22303f')],
+['Regnbue',()=>l('M8 44a22 22 0 0 1 44 0','#ff4a33',6)+l('M14 44a16 16 0 0 1 32 0','#ffc21a',6)+l('M20 44a10 10 0 0 1 20 0','#3aa0ff',6)+c(10,46,8,'#fff')+c(18,48,6,'#fff')+c(50,46,8,'#fff')+c(42,48,6,'#fff')],
+['Krone',()=>p('M6 48 4 16l14 12L30 8l12 20 14-12-2 32z','#ffc21a')+r(6,44,48,8,'#ff9d1f',2)+c(30,34,4,'#ff4a6a')+c(17,37,3,'#3aa0ff')+c(43,37,3,'#3aa0ff')],
+['Ball',()=>c(30,30,25,'#fff')+p('M30 5a25 25 0 0 1 22 13L30 30zM52 42A25 25 0 0 1 30 55V30zM8 42a25 25 0 0 1 0-24l22 12z','#ff4a33')+c(30,30,5,'#ffd23e')],
+['Måne',()=>p('M40 6a25 25 0 1 0 14 34A21 21 0 0 1 40 6z','#ffd23e')+l('M18 34q3 3 6 0','#12304a',2.5)+l('M24 44q5 2 8-2','#12304a',2.5)]];
+const gsvg=k=>`<svg viewBox="-4 -4 108 108" aria-hidden="true">${GOAL[k][2]()}</svg>`,ssvg=i=>`<svg viewBox="0 0 60 60" aria-hidden="true">${STK[i][1]()}</svg>`,vsvg=k=>`<svg viewBox="-2 -16 104 104" aria-hidden="true">${VEH[k][1]()}</svg>`;
+
+/* ---------- tid ---------- */
+const dayNo=t=>{const d=new Date(t);return Math.round(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())/864e5)};
+const midn=(t,add=0)=>{const d=new Date(t);return new Date(d.getFullYear(),d.getMonth(),d.getDate()+add).getTime()};
+const pl=(n,a,b)=>n+' '+(n===1?a:b);
+const fmtDay=t=>new Date(t).toLocaleDateString('nb-NO',{weekday:'long',day:'numeric',month:'long'});
+const fmtClock=t=>new Date(t).toLocaleTimeString('nb-NO',{hour:'2-digit',minute:'2-digit'});
+const STEPS=[1,2,5,10,15,20,30,60,120,180,360,720,1440,2880,10080];
+function timed(key,s,e,now,steps){ // steiner med fast tidsavstand, regnet bakover fra målet
+  const tot=e-s,m=tot/MIN,st=(steps||STEPS).find(x=>m/x<=9)||Math.ceil(m/9),dots=[];
+  for(let k=1;k*st*MIN<tot-st*MIN*.3;k++)dots.unshift({at:(tot-k*st*MIN)/tot,n:st>=60?+(k*st/60).toFixed(1):k*st});
+  dots.forEach((d,i)=>d.id=key+i);
+  return{key:key+st+'_'+s+'_'+e,pos:Math.min(1,Math.max(0,(now-s)/tot)),dots,step:st>=1440?pl(st/1440,'døgn','døgn'):st>=60?pl(st/60,'time','timer'):pl(st,'minutt','minutter'),left:e-now};
+}
+function phase(it,now){
+  const trip=it.kind==='reise',under=trip&&now>=it.start,e=trip&&!under?it.start:it.target;
+  if(now>=it.target)return{done:1,key:'done',pos:1,dots:[],left:0};
+  if(under)return{...timed('r',it.start,it.target,now),under};
+  const N=dayNo(e)-dayNo(now),c0=Math.min(it.created,now);
+  if(N<1){
+    if(e-now<=HOUR)return timed('m'+dayNo(e)+'-',Math.max(e-HOUR,Math.min(c0,e-5*MIN)),e,now);
+    return timed('t'+dayNo(e)+'-',Math.max(midn(now),Math.min(c0,e-HOUR)),e,now,[60,120,180]);
+  }
+  const E=dayNo(e),frac=(now-midn(now))/(midn(now,1)-midn(now)),x=dayNo(now)+frac;
+  if(N>21){
+    const S=Math.min(dayNo(c0),E-22),T=E-S,w=[7,14,28,56,182].find(q=>T/q<=22)||365,dots=[];
+    for(let k=1;k*w<T;k++)dots.unshift({at:(T-k*w)/T,n:k*w/7,id:'u'+(E-k*w)});
+    return{key:'u'+S+'_'+E,pos:(x-S)/T,dots,step:pl(w/7,'uke','uker'),nights:N,left:e-now};
+  }
+  const S=Math.max(dayNo(c0),E-21),n=E-S,dots=[];
+  for(let i=1;i<=n;i++)dots.push({at:i/(n+1),n:n-i+1,id:'n'+(S+i),moon:1});
+  return{key:'n'+S+'_'+E,pos:(x-S)/(n+1),dots,step:'1 natt',nights:N,left:e-now};
+}
+function words(ph){ // [tall, resten]
+  if(ph.done)return['',''];
+  if(ph.nights)return[pl(ph.nights,'natt','netter'),''];
+  const s=Math.ceil(ph.left/1e3);
+  if(s<60)return[pl(s,'sekund','sekunder'),''];
+  const m=Math.ceil(s/60);if(m<60)return[pl(m,'minutt','minutter'),''];
+  if(m>=2880)return[pl(Math.floor(m/1440),'døgn','døgn'),Math.floor(m%1440/60)?pl(Math.floor(m%1440/60),'time','timer'):''];
+  return[pl(Math.floor(m/60),'time','timer'),m%60?m%60+' min':''];
+}
+function like(ph){
+  if(ph.done)return'';
+  if(ph.nights)return ph.nights>21?`Det er ${pl(Math.floor(ph.nights/7),'uke','uker')}${ph.nights%7?' og '+pl(ph.nights%7,'natt','netter'):''}`:'Så mange ganger skal du sove';
+  const m=ph.left/MIN;
+  return'Omtrent som '+(m<=3?'å pusse tennene':m<=7?'å høre på to sanger':m<=15?'å lese en bildebok':m<=35?'én episode med barne-tv':m<=65?'to episoder med barne-tv':m<=130?'å se en hel film':m<=480?`å se ${Math.round(m/90)} filmer`:m<=720?'å sove en hel natt':'en hel dag og litt til');
+}
+const goalWord=(it,ph)=>it.kind==='reise'?(ph.under?'til vi er fremme':'til vi drar'):'igjen';
+
+/* ---------- lagring ---------- */
+const LS={get(k,d){try{return JSON.parse(localStorage.getItem('hlt.'+k))??d}catch{return d}},set(k,v){try{localStorage.setItem('hlt.'+k,JSON.stringify(v))}catch{}}};
+let items=LS.get('items',{}),stick=LS.get('stick',[]),quiet=LS.get('quiet',false),sel=LS.get('sel',null),examples={};
+const T0=Date.now();
+function mkExamples(){const d=(n,h)=>midn(T0,n)+h*HOUR;
+  examples={ex1:{title:'Til stranda',kind:'reise',created:T0-27*MIN,start:T0-27*MIN,target:T0+48*MIN,goal:'strand',veh:'bil',opened:{}},
+  ex2:{title:'Bursdagen min',kind:'vente',created:d(-3,9),target:d(5,0),goal:'bursdag',veh:'dino',opened:{}},
+  ex3:{title:'Hytteturen',kind:'reise',created:d(-4,9),start:d(9,10),target:d(9,13),goal:'hytte',veh:'tog',opened:{}}}}
+const all=()=>Object.keys(items).length?items:examples;
+const isEx=id=>!items[id]&&!!examples[id];
+const save=()=>{LS.set('items',items);LS.set('stick',stick)};
+const clean=d=>({title:String(d.title||'').slice(0,40),kind:d.kind==='reise'?'reise':'vente',created:+d.created||T0,start:+d.start||0,target:+d.target||T0,goal:GOAL[d.goal]?d.goal:'gave',veh:VEH[d.veh]?d.veh:'bil',opened:Object.fromEntries(Object.entries(d.opened||{}).filter(([,v])=>STK[v]))});
+for(const k in items)items[k]=clean(items[k]);
+stick=stick.filter(x=>STK[x]);
+mkExamples();
+try{navigator.storage?.persist?.()}catch{}
+
+/* ---------- lyd ---------- */
+let ac;
+function tune(ns){if(quiet)return;try{ac??=new(window.AudioContext||window.webkitAudioContext)();ac.resume?.();ns.forEach((f,i)=>{const o=ac.createOscillator(),g=ac.createGain(),t=ac.currentTime+i*.11;o.type='triangle';o.frequency.value=f;g.gain.setValueAtTime(.18,t);g.gain.exponentialRampToValueAtTime(.001,t+.25);o.connect(g).connect(ac.destination);o.start(t);o.stop(t+.26)})}catch{}}
+function confetti(x,y,n=26){if(still)return;const s=$('stage');for(let i=0;i<n;i++){const e=document.createElement('i'),a=Math.random()*6.28,d=60+Math.random()*170;e.className='conf';e.style.cssText=`left:${x}px;top:${y}px;background:${['#ff4a33','#ffd23e','#3aa0ff','#23b26d','#c06bff'][i%5]};--x:${Math.cos(a)*d}px;--y:${Math.sin(a)*d+60}px;--r:${Math.random()*720}deg`;s.append(e);setTimeout(()=>e.remove(),1600)}}
+let voice=null;
+const findVoice=()=>{try{voice=speechSynthesis.getVoices().find(v=>/^(nb|no|nn)/i.test(v.lang))||null}catch{}$('say').hidden=!voice;$('stage').classList.toggle('voice',!!voice)};
+findVoice();try{speechSynthesis.addEventListener('voiceschanged',findVoice)}catch{}
+
+/* ---------- scene ---------- */
+let sig='',path=null,len=0,shown=null,dirX=1,size={},raf=0,partied={};
+const order=()=>{const n=Date.now(),a=all(),nx=i=>i.target<=n?1e15+i.target:i.kind==='reise'&&i.start>n?i.start:i.target;return Object.keys(a).sort((x,y)=>nx(a[x])-nx(a[y]))};
+const hour=()=>{const h=new Date().getHours();return h>=20||h<6};
+function build(W,H,it,ph,night){
+  const low=H<430,[far,mid,near]=GOAL[it.goal][1],top=$('read').offsetHeight+$('read').offsetTop;
+  const G=Math.min(W*.4,low?110:210,H*.27);
+  const y1=Math.min(H*.6,Math.max(top+(W>700?-20:G*.84),G+(low?56:74))),y0=H-(low?62:84);
+  const R=Math.max(2,Math.min(4,Math.round((y0-y1)/(low?70:125))+1)),g=(y0-y1)/(R-1),rw=Math.min(46,g*.42),m=g*.465+rw/2+(W>700?26:9),xl=m,xr=W-m,hz=y1-G*.3;
+  let d='';
+  for(let i=0;i<R;i++){ // siste rad ender til høyre
+    const right=(R-1-i)%2===0,y=y0-i*g,a=right?xl:xr,b0=right?xr:xl,b=i===R-1?W-Math.max(G*.52,m):b0,q=(b-a)/4,w=Math.min(13,g*.12);
+    if(!i)d=`M${a} ${y}`;
+    d+=`C${a+q} ${y} ${a+q} ${y-w} ${a+2*q} ${y-w}S${b-q} ${y} ${b} ${y}`;
+    if(i<R-1){const k=(right?1:-1)*g*.62;d+=`C${b+k} ${y} ${b+k} ${y-g} ${b} ${y-g}`}
+  }
+  size={W,H,G,gx:W-Math.max(G*.52,m),gy:y1};
+  const stars=night?[...Array(26)].map((_,i)=>c((i*137.5)%W,(i*61.8)%(hz||1),i%4?1.6:2.8,'#fff')).join('')+(W>700?p(`M${W*.6} ${hz-110}a26 26 0 1 0 24 36 22 22 0 0 1-24-36z`,'#ffe98a'):'')
+    :`<g fill="#fff" opacity=".85"><ellipse cx="${W*.16}" cy="${hz-22}" rx="42" ry="13"/><ellipse cx="${W*.21}" cy="${hz-34}" rx="24" ry="15"/><ellipse cx="${W*.6}" cy="${hz-46}" rx="34" ry="10"/><ellipse cx="${W*.57}" cy="${hz-54}" rx="18" ry="11"/></g>`;
+  const land=p(`M0 ${hz+10}Q${W*.2} ${hz-50} ${W*.42} ${hz+4}T${W} ${hz-14}V${H}H0z`,far)+p(`M0 ${hz+46}Q${W*.3} ${hz+6} ${W*.6} ${hz+26}T${W} ${hz+22}V${H}H0z`,mid)+p(`M0 ${(y0+y1)/2+20}Q${W*.35} ${(y0+y1)/2-46} ${W*.7} ${(y0+y1)/2+8}T${W} ${(y0+y1)/2-10}V${H}H0z`,near);
+  $('scene').setAttribute('viewBox',`0 0 ${W} ${H}`);
+  $('scene').innerHTML=`<defs><clipPath id="gr"><path d="M0 ${hz+10}Q${W*.2} ${hz-50} ${W*.42} ${hz+4}T${W} ${hz-14}V${H}H0z"/></clipPath></defs>${stars}${land}${night?`<rect width="${W}" height="${H}" fill="#141d66" opacity=".58" clip-path="url(#gr)"/>`:''}
+  <g fill="none" stroke-linecap="round"><path d="${d}" stroke="#0a1a3a" stroke-opacity=".18" stroke-width="${rw+8}" transform="translate(0 5)"/><path id="road" d="${d}" stroke="${night?'#4b5596':'#8a9aa8'}" stroke-width="${rw}"/><path id="ahead" d="${d}" stroke="#ffd23e" stroke-width="${rw}"/><path id="mid" d="${d}" stroke="#fff" stroke-width="3" stroke-dasharray="2 14" opacity=".9"/></g>
+  <g transform="translate(${size.gx-G/2} ${y1-G*.93}) scale(${G/100})"><ellipse cx="50" cy="96" rx="52" ry="7" fill="#0a1a3a" opacity=".18"/>${GOAL[it.goal][2]()}</g><g id="dots"></g>
+  <g id="car" class="hit" role="button" tabindex="0" aria-label="${VEH[it.veh][0]}: trykk for å hoppe"><g id="bob"><g id="jump" style="transform-box:fill-box;transform-origin:50% 100%"><g id="face"></g></g></g></g>`;
+  path=$('road');len=path.getTotalLength();size.cw=Math.min(rw*2.3,98);
+}
+function dots(it,ph){
+  const sp=len/(ph.dots.length+1),q=Math.max(13,Math.min(24,sp*.36));
+  $('dots').innerHTML=ph.dots.map(o=>{
+    const a=path.getPointAtLength(len*o.at),got=it.opened[o.id],past=ph.pos>=o.at-1e-6;
+    const t=`transform="translate(${a.x} ${a.y})"`;
+    if(got!=null)return`<g ${t}>${c(0,0,q+2,'#fff')}<g transform="scale(${q/33}) translate(-30 -30)">${STK[got][1]()}</g></g>`;
+    if(past)return`<g ${t} class="hit ready" data-dot="${o.id}" role="button" tabindex="0" aria-label="Åpne klistremerke">${c(0,0,Math.max(q,23),'transparent')}<g transform="scale(${q/36})"><rect x="-26" y="-20" width="52" height="46" rx="6" fill="#ff4a6a"/><rect x="-31" y="-30" width="62" height="17" rx="5" fill="#ff7a92"/><rect x="-6" y="-30" width="12" height="56" fill="#fff"/><path d="M0-30q-22 0-19-13T0-30q0-18 17-14T0-30z" fill="#fff"/></g></g>`;
+    return`<g ${t}>${c(0,3,q,'#0a1a3a33')}${c(0,0,q,o.moon?'#28347e':'#fff')}${o.moon?c(0,0,q*.86,'#ffe98a')+c(-q*.48,-q*.42,q*.17,'#f2d060')+c(q*.52,-q*.36,q*.12,'#f2d060')+c(q*.42,q*.5,q*.15,'#f2d060'):''}<text x="0" y="${q*.34}" text-anchor="middle" font-size="${q*(String(o.n).length>2?.8:.98)}" font-weight="800" fill="${o.moon?'#28347e':'#12304a'}" >${o.n}</text></g>`}).join('');
+}
+function place(f){
+  shown=f;const s=len*Math.min(1,Math.max(0,f)),a=path.getPointAtLength(s),b=path.getPointAtLength(Math.min(len,s+3));
+  if(Math.abs(b.x-a.x)>.8)dirX=b.x>a.x?1:-1;if(f>=1)dirX=1;
+  const k=size.cw/100,x=f>=1?a.x-size.G*.5:a.x;
+  $('car').setAttribute('transform',`translate(${Math.max(size.cw*.52,Math.min(size.W-size.cw*.52,x))} ${a.y+size.cw*.1})`);
+  $('face').setAttribute('transform',`scale(${k*dirX} ${k}) translate(-50 -70)`);
+  $('ahead').setAttribute('stroke-dasharray',`${Math.max(.1,len-s)} ${len+9}`);$('ahead').setAttribute('stroke-dashoffset',-s);
+}
+function glide(to){cancelAnimationFrame(raf);if(still||shown==null||Math.abs(to-shown)<.004)return place(to);const a=shown,t=performance.now(),D=Math.min(1700,500+Math.abs(to-a)*1800);const go=n=>{const u=Math.min(1,(n-t)/D),e=1-(1-u)**3;place(a+(to-a)*e);if(u<1)raf=requestAnimationFrame(go)};raf=requestAnimationFrame(go)}
+let shelfSig='';
+function render(){
+  const now=Date.now(),a=all(),ids=order(),night=hour();
+  document.documentElement.classList.toggle('night',night);
+  if(!a[sel])sel=ids[0]??null;
+  const it=a[sel];
+  const sh=ids.map(id=>{const h=phase(a[id],now),w=words(h);return[id,a[id].goal,a[id].title,h.done?'Nå!':w[0]]});
+  const ss=JSON.stringify([sh,sel]);
+  if(ss!==shelfSig){shelfSig=ss;
+    const foc=document.activeElement?.closest?.('#shelf')?document.activeElement.dataset.id||'+':null,sx=$('shelf').scrollLeft,sy=$('shelf').scrollTop;
+    $('shelf').innerHTML=sh.map(([id,g])=>`<button aria-current="${id===sel}">${gsvg(g)}<span><b></b><span></span></span></button>`).join('')+'<button id="add" aria-label="Ny nedtelling"><svg viewBox="0 0 24 24"><path d="M12 4v16M4 12h16"/></svg></button>';
+    [...$('shelf').children].forEach((b,i)=>{if(!sh[i])return;b.dataset.id=sh[i][0];b.querySelector('b').textContent=sh[i][2];b.querySelector('span span').textContent=sh[i][3]});
+    $('shelf').scrollLeft=sx;$('shelf').scrollTop=sy;
+    if(foc)(foc==='+'?$('add'):[...$('shelf').children].find(b=>b.dataset.id===foc))?.focus();
+  }
+  $('edit').hidden=!it;
+  if(!it){$('ttl').textContent='Trykk + for å lage en nedtelling';for(const i of['num','sub','like','hint'])$(i).textContent='';$('delay').hidden=$('hint').hidden=true;cancelAnimationFrame(raf);$('scene').innerHTML='';sig='';return}
+  const ph=phase(it,now),w=words(ph);
+  $('ttl').textContent=it.title;
+  $('num').textContent=ph.done?(it.kind==='reise'?'Fremme!':'I dag!'):w[0];
+  if(ph.done&&it.kind!=='reise'&&dayNo(now)!==dayNo(it.target))$('num').textContent='Ferdig!';
+  if(w[1]){const s=document.createElement('small');s.textContent=' '+w[1];$('num').append(s)}
+  const e=it.kind==='reise'&&!ph.under?it.start:it.target;
+  $('sub').textContent=ph.done?(it.kind==='reise'?'Vi kom frem '+fmtClock(it.target):fmtDay(it.target)):goalWord(it,ph)+(ph.nights?', '+fmtDay(e):', klokka '+fmtClock(e));
+  $('like').textContent=like(ph);
+  $('delay').hidden=!ph.under;
+  const wait=ph.dots.filter(o=>ph.pos>=o.at-1e-6&&it.opened[o.id]==null).length;
+  $('hint').textContent=isEx(sel)?'Eksempel. Trykk + for å lage din egen':wait?'Trykk på gaven!':ph.done?'Hurra!':'Hver stein er '+ph.step;
+  $('hint').hidden=false;
+  const W=$('stage').clientWidth,H=$('stage').clientHeight;if(!W||!H)return;
+  const s1=[sel,it.goal,it.veh,W,H,night,$('read').offsetHeight].join();
+  if(s1!==sig){const same=sig.split(',')[0]===sel;cancelAnimationFrame(raf);sig=s1;build(W,H,it,ph,night);$('face').innerHTML=VEH[it.veh][1]();render.d=render.to='';place(same&&shown!=null?ph.pos:still?ph.pos:0)}
+  const s2=ph.key+wait+JSON.stringify(it.opened);
+  if(s2!==render.d){render.d=s2;dots(it,ph)}
+  if(render.to!==sel+ph.pos){render.to=sel+ph.pos;glide(ph.pos)}
+  if(ph.done&&!partied[sel]){partied[sel]=1;setTimeout(()=>{confetti(size.gx,size.gy-size.G/2,60);tune([523,659,784,1047])},still?0:1500)}
+}
+const ro=new ResizeObserver(()=>render());ro.observe($('stage'));
+setInterval(render,1000);
+document.fonts?.ready.then(()=>render());
+
+/* ---------- trykk ---------- */
+function openDot(id){
+  const it=all()[sel];if(!it||it.opened[id]!=null)return;
+  const miss=STK.map((_,i)=>i).filter(i=>!stick.includes(i)),pool=miss.length?miss:STK.map((_,i)=>i),got=pool[Math.floor(Math.random()*pool.length)];
+  const dot=phase(it,Date.now()).dots.find(o=>o.id===id),a=dot&&path.getPointAtLength(len*dot.at);
+  it.opened={...it.opened,[id]:got};
+  if(!isEx(sel)){if(!stick.includes(got)){stick=[...stick,got]}save()}
+  if(a)confetti(a.x,a.y);tune([659,784,988]);render();
+}
+function hop(){const j=$('jump');if(!j)return;j.classList.remove('go');void j.getBoundingClientRect();j.classList.add('go');tune([392,523])}
+const sceneAct=e=>{const o=e.target.closest('[data-dot]');if(o)openDot(o.dataset.dot);else if(e.target.closest('#car'))hop();else return;e.preventDefault()};
+$('scene').addEventListener('click',sceneAct);
+$('scene').addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' ')sceneAct(e)});
+$('shelf').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.id==='add')return openForm(null);sel=b.dataset.id;LS.set('sel',sel);shown=null;render();[...$('shelf').children].find(x=>x.dataset.id===sel)?.scrollIntoView({block:'nearest',inline:'nearest'})});
+$('delay').addEventListener('click',e=>{const b=e.target.closest('button'),it=all()[sel];if(!b||!it)return;const t=it.target+b.dataset.d*MIN;if(t<=Date.now()+MIN)return toast('Da er dere fremme før om ett minutt');it.target=t;if(!isEx(sel))save();render()});
+$('say').onclick=()=>{const u=new SpeechSynthesisUtterance([$('ttl').textContent,$('num').textContent,$('sub').textContent,$('like').textContent].join('. '));u.voice=voice;u.lang=voice.lang;u.rate=.9;speechSynthesis.cancel();speechSynthesis.speak(u)};
+let tt;function toast(m,undo){const t=$('toast');t.firstChild.textContent=m;t.lastChild.hidden=!undo;t.lastChild.onclick=()=>{t.hidden=true;undo()};t.hidden=false;clearTimeout(tt);tt=setTimeout(()=>t.hidden=true,8000)}
+document.querySelectorAll('[data-close]').forEach(b=>b.onclick=()=>b.closest('dialog').close());
+$('alb').onclick=()=>{$('ac').textContent=`Du har ${stick.length} av ${STK.length}. Du får ett for hver stein du passerer.`;$('stick').innerHTML=STK.map((s,i)=>`<li class="${stick.includes(i)?'':'no'}">${ssvg(i)}${stick.includes(i)?s[0]:'?'}</li>`).join('');sndT();$('album').showModal()};
+const sndT=()=>$('snd').textContent=quiet?'Slå på lyd':'Slå av lyd';
+$('snd').onclick=()=>{quiet=!quiet;LS.set('quiet',quiet);sndT();tune([523])};
+
+/* ---------- skjema ---------- */
+$('pg').innerHTML=Object.keys(GOAL).map(k=>`<label><input type="radio" name="goal" id="g-${k}" value="${k}">${gsvg(k)}${GOAL[k][0]}</label>`).join('');
+$('pv').innerHTML=Object.keys(VEH).map(k=>`<label><input type="radio" name="veh" id="v-${k}" value="${k}">${vsvg(k)}${VEH[k][0]}</label>`).join('');
+let editing=null;const fm=$('fm'),z=n=>String(n).padStart(2,'0');
+const dv=t=>{const d=new Date(t);return`${d.getFullYear()}-${z(d.getMonth()+1)}-${z(d.getDate())}`},tv=t=>{const d=new Date(t);return z(d.getHours())+':'+z(d.getMinutes())};
+const kindUI=()=>{const t=fm.kind.value==='reise';$('trip').hidden=!t;$('ld').textContent=t?'Vi drar, dag':'Dag';$('lk').textContent=t?'Klokka':'Klokka (kan stå tom)'};
+function openForm(id){
+  const it=id&&all()[id];editing=it?id:null;$('err').textContent='';
+  $('fh').textContent=it?'Endre nedtelling':'Ny nedtelling';$('del').hidden=!it;
+  fm.kind.value=it?.kind||'vente';$('ft').value=it?.title||'';
+  const s=it?(it.kind==='reise'?it.start:it.target):midn(Date.now(),1);
+  $('fd').value=dv(s);$('fk').value=it&&(it.kind==='reise'||s!==midn(s))?tv(s):'';
+  const mins=it?.kind==='reise'?Math.round((it.target-it.start)/MIN):60;$('fh1').value=Math.floor(mins/60);$('fm1').value=mins%60;
+  fm.goal.value=it?.goal||'gave';fm.veh.value=it?.veh||'bil';kindUI();$('form').showModal();
+}
+fm.addEventListener('change',e=>{if(e.target.name==='kind')kindUI()});
+$('now').onclick=()=>{const n=Date.now();$('fd').value=dv(n);$('fk').value=tv(n)};
+$('edit').onclick=()=>sel&&openForm(sel);
+fm.addEventListener('submit',e=>{e.preventDefault();
+  const now=Date.now(),trip=fm.kind.value==='reise',bad=(m,f)=>{$('err').textContent=m;$(f).focus()};
+  if(!$('fd').value)return bad('Velg en dag.','fd');
+  if(trip&&!$('fk').value)return bad('Skriv når dere drar.','fk');
+  const [y,mo,d]=$('fd').value.split('-').map(Number),[h,mi]=($('fk').value||'0:0').split(':').map(Number),t=new Date(y,mo-1,d,h,mi).getTime();
+  const dur=(Math.max(0,+$('fh1').value||0)*60+Math.max(0,+$('fm1').value||0))*MIN;
+  if(trip&&!dur)return bad('Skriv hvor lang tid reisen tar.','fh1');
+  const old=editing&&all()[editing],target=trip?t+dur:t;
+  if(target<=now)return bad(trip?'Med disse tidene er dere allerede fremme. Sjekk dag, klokke og varighet.':'Dette tidspunktet har allerede vært. Velg et senere.','fd');
+  const fresh=!old||isEx(editing),id=fresh?'n'+now.toString(36)+Math.random().toString(36).slice(2,6):editing;
+  items[id]={title:$('ft').value.trim()||GOAL[fm.goal.value][0],kind:trip?'reise':'vente',created:fresh?now:old.created,start:trip?t:0,target,goal:fm.goal.value,veh:fm.veh.value,opened:fresh?{}:old.opened};
+  sel=id;LS.set('sel',id);partied[id]=0;shown=null;save();$('form').close();render();
+});
+$('del').onclick=()=>{const id=editing,ex=isEx(id),it=all()[id];$('form').close();
+  if(ex)delete examples[id];else{delete items[id];save()}
+  render();toast(`«${it.title}» er slettet`,()=>{if(ex)examples[id]=it;else{items[id]=it;save()}sel=id;render()})};
+addEventListener('storage',()=>{items=LS.get('items',{});for(const k in items)items[k]=clean(items[k]);stick=LS.get('stick',[]).filter(x=>STK[x]);render()});
+if('serviceWorker'in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{});
+render();
+}
+</script></body></html>
