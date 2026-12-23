@@ -103,11 +103,12 @@ input:not([type=radio]){font:inherit;font-size:17px;color:inherit;width:100%;hei
 <p id="err" role="alert"></p>
 <div class="acts"><button type="button" class="quiet" id="del">Slett</button><button class="big">Lagre</button></div>
 </form></dialog>
-<dialog id="album" aria-labelledby="ah"><div class="head"><h2 id="ah">Klistremerkene mine</h2><button type="button" class="round" data-close aria-label="Lukk"><svg viewBox="0 0 24 24"><path d="M5 5l14 14M19 5 5 19"/></svg></button></div><p id="ac" style="margin:0"></p><ul id="stick"></ul><p><button class="quiet" id="snd"></button></p></dialog>
+<dialog id="album" aria-labelledby="ah"><div class="head"><h2 id="ah">Klistremerkene mine</h2><button type="button" class="round" data-close aria-label="Lukk"><svg viewBox="0 0 24 24"><path d="M5 5l14 14M19 5 5 19"/></svg></button></div><p id="ac" style="margin:0"></p><ul id="stick"></ul><p><button class="quiet" id="snd"></button></p><p id="ver" style="margin:0;font-size:14px"></p></dialog>
 <div id="toast" role="status" hidden><span></span><button>Angre</button></div>
 
 <script>
 {
+const VERSION='0.1';
 const $=i=>document.getElementById(i),MIN=6e4,HOUR=36e5,NS='http://www.w3.org/2000/svg';
 const still=matchMedia('(prefers-reduced-motion:reduce)').matches;
 const p=(d,f,x='')=>`<path d="${d}" fill="${f}" ${x}/>`,c=(x,y,r,f)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${f}"/>`,r=(x,y,w,h,f,q=0)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${q}" fill="${f}"/>`,l=(d,s,w)=>`<path d="${d}" fill="none" stroke="${s}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"/>`;
@@ -325,6 +326,7 @@ $('say').onclick=()=>{const u=new SpeechSynthesisUtterance([$('ttl').textContent
 let tt;function toast(m,undo){const t=$('toast');t.firstChild.textContent=m;t.lastChild.hidden=!undo;t.lastChild.onclick=()=>{t.hidden=true;undo()};t.hidden=false;clearTimeout(tt);tt=setTimeout(()=>t.hidden=true,8000)}
 document.querySelectorAll('[data-close]').forEach(b=>b.onclick=()=>b.closest('dialog').close());
 $('alb').onclick=()=>{$('ac').textContent=`Du har ${stick.length} av ${STK.length}. Du får ett for hver stein du passerer.`;$('stick').innerHTML=STK.map((s,i)=>`<li class="${stick.includes(i)?'':'no'}">${ssvg(i)}${stick.includes(i)?s[0]:'?'}</li>`).join('');sndT();$('album').showModal()};
+$('ver').textContent='Versjon '+VERSION;
 const sndT=()=>$('snd').textContent=quiet?'Slå på lyd':'Slå av lyd';
 $('snd').onclick=()=>{quiet=!quiet;LS.set('quiet',quiet);sndT();tune([523])};
 

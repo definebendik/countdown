@@ -20,4 +20,8 @@ Nedtellingene lagres bare i nettleseren på enheten. De sendes ikke noe sted og 
 
 Ingen byggesteg eller avhengigheter. Alt ligger i `index.html`. Start en lokal server med `python3 -m http.server`.
 
+## Versjoner
+
+Første versjon er v0.1, neste er v0.2 og så videre. Ved ny versjon: øk `VERSION` i `index.html`, skriv en linje i `CHANGELOG.md` og lag en git-tag med samme nummer.
+
 Skriften er Baloo 2 (SIL Open Font License, se `assets/baloo-2-LICENSE.txt`).
