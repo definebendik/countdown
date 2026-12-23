@@ -1,6 +1,6 @@
 // Lar appen virke uten nett. Nettet brukes først, så nye versjoner kommer av seg selv.
-const CACHE = 'hvor-lenge-til-v1';
-const FILES = ['./', 'manifest.webmanifest', 'assets/baloo-2.woff2', 'assets/icon-180.png', 'assets/icon-192.png', 'assets/icon-512.png'];
+const CACHE = 'hvor-lenge-til-v0.2';
+const FILES = ['./', 'manifest.webmanifest', 'lang.js', 'assets/baloo-2.woff2', 'assets/baloo-2-ext.woff2', 'assets/icon-180.png', 'assets/icon-192.png', 'assets/icon-512.png'];
 
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES)).then(() => self.skipWaiting()));
