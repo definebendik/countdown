@@ -4,10 +4,10 @@ En visuell nedtelling for barn som synes det er vanskelig å forstå tid. Et kj�
 
 Appen åpner med to valg:
 
-- **På tur:** hvor lenge det er til dere er fremme. Søk opp målet, og GPS-en flytter bilen på veien og regner ut tiden på nytt underveis. Knappen «Er vi fremme ennå?» svarer med tid og antall steiner som er igjen. Uten GPS går bilen etter reisetiden du skriver inn, og −10/+10 min justerer den.
-- **Vente på tur:** hvor lenge det er til dere drar, eller til noe annet skal skje. Hver måne på veien er én natt. Er det lenge til, er hver stein én eller flere uker. På selve dagen telles timer, og den siste timen telles minutter. Når avreisetiden kommer, går reisen over til «På tur».
+- **På tur:** hvor lenge det er til dere er fremme. Søk opp målet, og GPS-en flytter bilen på veien og regner ut tiden på nytt underveis. Knappen «Er vi fremme ennå?» svarer med tid, antall poster som er igjen og litt tull. Uten GPS går bilen etter reisetiden du skriver inn, og −10/+10 min justerer den.
+- **Vente på tur:** hvor lenge det er til dere drar, eller til noe annet skal skje. Hver måne på veien er én natt. Er det lenge til, er hver post én eller flere uker. På selve dagen telles timer, og den siste timen telles minutter. Når avreisetiden kommer, går reisen over til «På tur».
 
-Hver stein som passeres, blir en gave med et klistremerke. Appen finnes på 25 språk og følger språket på enheten. Det kan byttes på startskjermen.
+Hver post som passeres, åpner ett kort minispill og gir et klistremerke: sprekk ballonger, finn to like, finn den som er annerledes, tell, fang stjerner eller se ut av vinduet. Etter spillet vises tiden som er igjen. Appen finnes på 25 språk og følger språket på enheten. Det kan byttes på startskjermen.
 
 ## Publisere med GitHub Pages
 
@@ -29,6 +29,8 @@ Appen starter med reisetiden i skjemaet og vektlegger etter hvert farten dere fa
 
 - Kart, søk og ruter: © [OpenStreetMap-bidragsyterne](https://www.openstreetmap.org/copyright).
 - `places.txt`: steder i Europa med over 1000 innbyggere fra [GeoNames](https://www.geonames.org) ([CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)), forkortet og med noen lokale navn lagt til.
+
+- `voice/`: innleste setninger laget med [Piper](https://github.com/OHF-Voice/piper1-gpl). Stemmer: [nb_NO-vox](https://huggingface.co/rasmusjs/nb_NO-vox-medium) (CC0), LJ Speech (engelsk, falt i det fri), NST (svensk, CC0) og Harri (finsk, CC0). Hvert kjøretøy har sin egen tonehøyde. Andre språk bruker stemmen på enheten.
 
 ## Utvikling
 

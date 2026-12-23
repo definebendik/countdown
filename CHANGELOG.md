@@ -1,5 +1,11 @@
 # Endringer
 
+## v0.5
+
+- Poster i stedet for steiner. Hver post har ett av seks korte minispill.
+- Ny figurstemme på norsk, engelsk, svensk og finsk, med ulik tone for hvert kjøretøy.
+- Morsommere svar på «Er vi fremme ennå?», og nedtelling til neste post.
+
 ## v0.4
 
 - Søk på en by velger byen og ikke midtpunktet i kommunen, som kan ligge flere kilometer unna.
