@@ -147,7 +147,7 @@ input:not([type=radio],[type=checkbox]){font:inherit;font-size:17px;color:inheri
 <script src="lang.js"></script>
 <script>
 {
-const VERSION='0.3';
+const VERSION='0.4';
 const $=i=>document.getElementById(i),MIN=6e4,HOUR=36e5,NS='http://www.w3.org/2000/svg';
 const still=matchMedia('(prefers-reduced-motion:reduce)').matches;
 const p=(d,f,x='')=>`<path d="${d}" fill="${f}" ${x}/>`,c=(x,y,r,f)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${f}"/>`,r=(x,y,w,h,f,q=0)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${q}" fill="${f}"/>`,l=(d,s,w)=>`<path d="${d}" fill="none" stroke="${s}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"/>`;
@@ -368,7 +368,10 @@ function render(){
   if(ph.done&&!partied[sel]){partied[sel]=1;setTimeout(()=>{confetti(size.gx,size.gy-size.G/2,60);tune([523,659,784,1047])},still?0:1500)}
 }
 const ro=new ResizeObserver(()=>render());ro.observe($('stage'));
-setInterval(render,1000);
+setInterval(()=>{ // Målet er ofte sentrum av byen: står dere stille i nærheten i tre minutter, er dere fremme
+  const it=items[gps.id],now=Date.now();
+  if(it?.gps?.on&&gps.d<2500&&now-gps.still>3*MIN){it.target=now;it.gps.on=false;halt();save()}
+  render()},1000);
 document.fonts?.ready.then(()=>render());
 
 /* ---------- trykk ---------- */
@@ -437,7 +440,8 @@ function onFix(pos){
   const prev=it.target-now,k=1-Math.exp(-(now-g.last)/4e4);
   it.target=now+(prev<MIN?left:prev+(left-prev)*k);
   g.last=gps.fix=now;
-  if(d<=Math.max(150,Math.min(acc,300))){it.target=now;g.on=false;halt()}
+  if(!gps.spot||dist(gps.spot,here)>100){gps.spot=here;gps.still=now}
+  gps.d=d;if(d<=Math.max(150,Math.min(acc,300))){it.target=now;g.on=false;halt()}
   if(now-gps.at>15e3||!g.on){gps.at=now;save()}
   render();
 }
@@ -499,7 +503,9 @@ $('find').onclick=async()=>{
     if(!found[key]){ // Nominatim tillater høyst ett søk i sekundet
       await new Promise(r=>setTimeout(r,Math.max(0,askedAt+1100-Date.now())));askedAt=Date.now();
       const r=await fetch('https://nominatim.openstreetmap.org/search?'+new URLSearchParams({format:'jsonv2',limit:5,'accept-language':lang,q}),{referrerPolicy:'strict-origin-when-cross-origin'});
-      if(!r.ok)throw 0;found[key]=(await r.json()).map(x=>({lat:+x.lat,lon:+x.lon,name:String(x.display_name||'').slice(0,120)})).filter(x=>Number.isFinite(x.lat)&&Number.isFinite(x.lon));
+      if(!r.ok)throw 0;const all=await r.json();
+      // En kommune kan ha midtpunktet langt fra byen med samme navn (Risør: ute i sjøen), så velg byen
+      found[key]=all.filter(x=>x.category!=='boundary'||!all.some(y=>y.category==='place'&&y.name===x.name)).map(x=>({lat:+x.lat,lon:+x.lon,name:String(x.display_name||'').slice(0,120)})).filter(x=>Number.isFinite(x.lat)&&Number.isFinite(x.lon));
     }
   }catch{err='netErr'}
   b.disabled=false;if($('fp').value.trim()!==q||dest&&local.some(x=>x.name===dest.name))return;

@@ -1,5 +1,10 @@
 # Endringer
 
+## v0.4
+
+- Søk på en by velger byen og ikke midtpunktet i kommunen, som kan ligge flere kilometer unna.
+- Appen viser «Fremme!» også når dere stopper i nærheten av målet i tre minutter.
+
 ## v0.3
 
 - Stedssøk med forslag mens du skriver. Rundt 63 000 europeiske steder ligger i appen og virker uten nett.
